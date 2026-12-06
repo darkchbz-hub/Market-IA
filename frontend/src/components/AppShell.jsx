@@ -114,6 +114,22 @@ function isYouTubeUrl(url) {
   }
 }
 
+function BrandTagline({ value }) {
+  const slogan = typeof value === "string" && value.trim()
+    ? value.trim()
+    : "Eleva tu estilo de vida / Elevate Your Lifestyle";
+  const separator = /\s*\/\s*/u.exec(slogan);
+  const first = separator ? slogan.slice(0, separator.index).trim() : slogan;
+  const second = separator ? slogan.slice(separator.index + separator[0].length).trim() : "";
+
+  return (
+    <small className="brand-tagline">
+      <span className="brand-tagline__line">{first}</span>
+      {second && <span className="brand-tagline__line brand-tagline__line--strong" lang="en">{second}</span>}
+    </small>
+  );
+}
+
 export function AppShell() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -446,7 +462,7 @@ export function AppShell() {
             </span>
             <span>
               <strong>{siteData.general.siteName || "Gray C Shop"}</strong>
-              <small>{siteData.general.tagline || "Nueva experiencia premium de compra"}</small>
+              <BrandTagline value={siteData.general.tagline} />
             </span>
           </Link>
 
