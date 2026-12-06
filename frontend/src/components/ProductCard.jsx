@@ -15,6 +15,7 @@ export function ProductCard({ product, onAddToCart, onBuyNow, busy }) {
   const requiresColor = (Array.isArray(product.variantes) ? product.variantes : []).some(
     (variant) => variant?.tipo === "color" && Array.isArray(variant.opciones) && variant.opciones.length
   );
+  const hasSupply = (product.variantes || []).some(v => v?.tipo === "abasto" && v.opciones?.length);
   const requireLogin = (action) => {
     if (!isAuthenticated) {
       navigate("/login", { state: { from: location } });
@@ -64,11 +65,11 @@ export function ProductCard({ product, onAddToCart, onBuyNow, busy }) {
       </div>
 
       <div className="product-card__footer">
-        <small>{product.stock} disponibles | {product.vendidos || 0} vendidos</small>
+        <small>{hasSupply && product.stock > 0 ? "Por pedido" : (product.stock + " disponibles")} | {product.vendidos || 0} vendidos</small>
         <div className="product-card__actions">
-          {requiresColor ? (
+          {requiresColor || hasSupply ? (
             <Link to={`/producto/${product.slug || product.id}`} className="button button--primary">
-              Elegir color
+              {hasSupply ? "Ver opciones" : "Elegir color"}
             </Link>
           ) : (
             <>

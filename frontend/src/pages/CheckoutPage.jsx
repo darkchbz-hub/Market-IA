@@ -55,6 +55,7 @@ export function CheckoutPage() {
   const [order, setOrder] = useState(null);
   const isMexicoShipping = isMexicoCountry(address.pais);
   const checkoutTotal = appliedCoupon?.total ?? summary?.total ?? 0;
+  const importTax = Number(summary?.taxImportacion || 0);
 
   const applyCoupon = async () => {
     if (!couponCode.trim()) {
@@ -281,6 +282,7 @@ export function CheckoutPage() {
           {summary.items.map((item) => (
             <article key={item.productoId} className="mini-item">
               <strong>{item.nombre}</strong>
+              {item.variante?.abasto?.label && <small>{item.variante.abasto.label}</small>}
               <span>
                 {item.cantidad} x ${item.precio.toFixed(2)}
               </span>
@@ -289,14 +291,15 @@ export function CheckoutPage() {
         </div>
         <div className="summary-row">
           <span>Subtotal</span>
-          <strong>${summary.total.toFixed(2)}</strong>
+          <strong>${(summary.total - importTax).toFixed(2)}</strong>
         </div>
+        {importTax > 0 && <div className="summary-row"><span>Tax de importación (estimado)</span><strong>${importTax.toFixed(2)}</strong></div>}
         <div className="summary-row">
           <span>Envio</span>
           <strong>{isMexicoShipping ? "$0.00" : "Variable"}</strong>
         </div>
         <div className="summary-row summary-row--total">
-          <span>{appliedCoupon ? "Subtotal" : "Total"}</span>
+          <span>{appliedCoupon ? "Total antes del descuento" : "Total"}</span>
           <strong>${summary.total.toFixed(2)}</strong>
         </div>
         {appliedCoupon && <><div className="summary-row summary-row--discount"><span>Cupón {appliedCoupon.coupon.code} ({appliedCoupon.coupon.percentage}%)</span><strong>-${appliedCoupon.discount.toFixed(2)}</strong></div><div className="summary-row summary-row--total"><span>Total con descuento</span><strong>${checkoutTotal.toFixed(2)}</strong></div></>}

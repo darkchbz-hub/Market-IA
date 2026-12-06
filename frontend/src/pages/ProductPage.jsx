@@ -37,6 +37,7 @@ export function ProductPage() {
   const [selectedImage, setSelectedImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [selectedColor, setSelectedColor] = useState(null);
+  const [supplyId, setSupplyId] = useState(null);
   const [showAllTags, setShowAllTags] = useState(false);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -59,6 +60,7 @@ export function ProductPage() {
         setSelectedImage(0);
         setQuantity(1);
         setSelectedColor(null);
+        setSupplyId(null);
         setShowAllTags(false);
       })
       .catch((requestError) => {
@@ -89,6 +91,9 @@ export function ProductPage() {
   const features = useMemo(() => safeList(product?.caracteristicas), [product]);
   const colorOptions = useMemo(() => safeList(getColorVariant(product)?.opciones), [product]);
   const requiresColor = colorOptions.length > 0;
+  const supplyOptions = safeList(product?.variantes?.find(v => v?.tipo === "abasto")?.opciones);
+  const supply = supplyOptions.find(v => v.id === supplyId) || supplyOptions[0];
+  const variant = { ...(selectedColor ? {color:selectedColor} : {}), ...(supply ? {abasto:{id:supply.id}} : {}) };
   const reviewAverage = useMemo(() => {
     const ratedComments = comments.map((comment) => clampRating(comment.rating)).filter((rating) => rating > 0);
 
@@ -117,7 +122,7 @@ export function ProductPage() {
     setBusy(true);
     setMessage("");
     try {
-      await addToCart(product.id, quantity, selectedColor ? { color: selectedColor } : {});
+      await addToCart(product.id, quantity, variant);
       setMessage(`${product.nombre} se agrego al carrito.`);
     } catch (cartError) {
       setMessage(cartError.message || "No se pudo agregar al carrito.");
@@ -140,7 +145,7 @@ export function ProductPage() {
     setBusy(true);
     setMessage("");
     try {
-      await addToCart(product.id, quantity, selectedColor ? { color: selectedColor } : {});
+      await addToCart(product.id, quantity, variant);
       navigate("/checkout");
     } catch (cartError) {
       setMessage(cartError.message || "No se pudo iniciar la compra.");
@@ -269,24 +274,34 @@ export function ProductPage() {
         </article>
 
         <aside className="purchase-panel">
-          <p className="section-label">{canBuy ? "Disponible" : "Agotado"}</p>
+          <p className="section-label">{canBuy ? (product.disponibilidad || "Disponible") : "Agotado"}</p>
           <div className="product-detail-price">
-            {product.precioOriginal > product.precio && <small>{formatMoney(product.precioOriginal)}</small>}
-            <strong>{formatMoney(product.precio)}</strong>
-            {product.descuento > 0 && <span>{product.descuento}% off</span>}
+            {!supply && product.precioOriginal > product.precio && <small>{formatMoney(product.precioOriginal)}</small>}
+            <strong>{formatMoney(supply ? supply.totalCents / 100 : product.precio)}</strong>
+            {!supply && product.descuento > 0 && <span>{product.descuento}% off</span>}
           </div>
           <div className="purchase-panel__info">
-            <span>{product.stock} disponibles</span>
+            <span>{supply && canBuy ? "Por pedido" : (product.stock + " disponibles")}</span>
             <span>{shippingText}</span>
-            <span>{product.fechaEstimada || "Entrega estimada variable"}</span>
+            <span>{supply?.plazo || product.fechaEstimada || "Entrega estimada variable"}</span>
           </div>
           <div className="trust-badge-grid trust-badge-grid--compact">
-            <span>Entrega rapida</span>
+            {!supply && <span>Entrega rapida</span>}
             <span>Soporte por WhatsApp</span>
             <span>Pago seguro</span>
             <span>Garantia segun producto</span>
           </div>
 
+          {supply && (
+            <>
+              <label className="quantity-picker">Opción de envío
+                <select value={supply.id} onChange={event => setSupplyId(event.target.value)}>
+                  {supplyOptions.map(o => <option key={o.id} value={o.id}>{o.label} · {formatMoney(o.totalCents / 100)}</option>)}
+                </select>
+              </label>
+              {supply.incluyeTax && <p className="muted-text">El precio final incluye el cargo de importación estimado. Verás el desglose antes de pagar.</p>}
+            </>
+          )}
           {requiresColor && (
             <div className={`product-color-picker${message.includes("color") && !selectedColor ? " needs-attention" : ""}`}>
               <strong>Selecciona un color</strong>

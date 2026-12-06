@@ -1,4 +1,5 @@
 import { hashPassword } from "./security.js";
+import { supplyOptions, resolveSupply, publicVariants } from "./catalog-supply.js";
 
 const seedProducts = [
   {
@@ -950,7 +951,7 @@ export function serializeProduct(row) {
     tags: parseJson(row.tags, []),
     imagenes: parseJson(row.imagenes, []),
     caracteristicas: parseJson(row.caracteristicas, []),
-    variantes: parseJson(row.variantes, []),
+    variantes: publicVariants(parseJson(row.variantes, [])),
     vendedorOficial: row.vendedor_oficial || "",
     mostrarSelloOficial: Boolean(Number(row.mostrar_sello_oficial || 0)),
     envioGratis: Boolean(Number(row.envio_gratis || 0)),
@@ -1799,7 +1800,12 @@ export async function updateProduct(db, productId, input) {
           .map((item) => item.trim())
           .filter(Boolean)
       : existing.caracteristicas;
-  const variantes = Array.isArray(input.variantes) ? input.variantes : existing.variantes || [];
+  const raw = await db.prepare("SELECT variantes FROM products WHERE id = ?").bind(productId).first();
+  const storedVariants = parseJson(raw?.variantes, []);
+  const storedSupply = supplyOptions(storedVariants);
+  const variantes = Array.isArray(input.variantes) ? input.variantes.map(v => v?.tipo === "abasto" && Array.isArray(v.opciones) ? {
+    ...v, opciones: v.opciones.map(o => ({...o,taxCents:o?.taxCents ?? storedSupply.find(s => s.id === o?.id)?.taxCents ?? 0}))
+  } : v) : storedVariants;
   const envioGratis =
     input.envioGratis !== undefined
       ? input.envioGratis === true || input.envioGratis === "true" || input.envioGratis === "on" || Number(input.envioGratis) === 1
@@ -1915,9 +1921,9 @@ function normalizeCartVariant(product, variante = {}) {
   const colorVariant = (Array.isArray(product?.variantes) ? product.variantes : []).find((item) => item?.tipo === "color");
   const colors = Array.isArray(colorVariant?.opciones) ? colorVariant.opciones : [];
 
-  if (!colors.length) {
-    return {};
-  }
+  const offer = resolveSupply(product?.variantes, variante?.abasto?.id);
+  const abasto = offer ? {abasto:{id:offer.id,label:offer.label}} : {};
+  if (!colors.length) return abasto;
 
   const requestedName = String(variante?.color?.nombre || variante?.color || "").trim().toLowerCase();
   const selected = colors.find((color) => String(color?.nombre || "").trim().toLowerCase() === requestedName);
@@ -1927,6 +1933,7 @@ function normalizeCartVariant(product, variante = {}) {
   }
 
   return {
+    ...abasto,
     color: {
       nombre: selected.nombre,
       hex: selected.hex || "#cbd5e1"
@@ -1938,18 +1945,21 @@ export async function setCartItem(db, userId, productId, cantidad, options = {})
   const nextQuantity = Number(cantidad || 0);
   const increment = Boolean(options.increment);
   const product = options.product || (await getProductById(db, productId));
-  const variant = normalizeCartVariant(product, options.variante || {});
-  const variantJson = JSON.stringify(variant);
-
   if (nextQuantity <= 0) {
     await db.prepare("DELETE FROM cart_items WHERE user_id = ? AND product_id = ?").bind(userId, productId).run();
     return;
   }
 
-  const existing = await db.prepare("SELECT id FROM cart_items WHERE user_id = ? AND product_id = ?").bind(userId, productId).first();
+  const variant = normalizeCartVariant(product, options.variante || {});
+  const variantJson = JSON.stringify(variant);
+  const existing = await db.prepare("SELECT id, cantidad, variante FROM cart_items WHERE user_id = ? AND product_id = ?").bind(userId, productId).first();
+  const increments = increment && (!variant.abasto || parseJson(existing?.variante, {})?.abasto?.id === variant.abasto.id);
+  if (variant.abasto && increments && existing && Number(existing.cantidad) + nextQuantity > Number(product.stock)) {
+    throw new Error("La cantidad solicitada supera el disponible para este producto.");
+  }
 
   if (existing) {
-    if (increment) {
+    if (increments) {
       await db
         .prepare("UPDATE cart_items SET cantidad = cantidad + ?, variante = ?, updated_at = CURRENT_TIMESTAMP WHERE user_id = ? AND product_id = ?")
         .bind(nextQuantity, variantJson, userId, productId)
@@ -1980,6 +1990,7 @@ export async function getCartState(db, userId) {
         p.categoria,
         p.precio,
         p.precio_descuento,
+        p.variantes AS variantesProducto,
         p.stock,
         p.imagenes
       FROM cart_items c
@@ -1994,7 +2005,9 @@ export async function getCartState(db, userId) {
   const items = (result.results || []).map((row) => {
     const precioNormal = Number(row.precio);
     const precioConDescuento = Number(row.precio_descuento || 0);
-    const precio =
+    const variante = parseJson(row.variante, {});
+    const offer = resolveSupply(parseJson(row.variantesProducto, []), variante?.abasto?.id);
+    const precio = offer ? offer.totalCents / 100 :
       Number.isFinite(precioConDescuento) && precioConDescuento > 0 && precioConDescuento < precioNormal
         ? precioConDescuento
         : precioNormal;
@@ -2006,10 +2019,11 @@ export async function getCartState(db, userId) {
       nombre: row.nombre,
       descripcion: row.descripcion,
       categoria: row.categoria,
-      variante: parseJson(row.variante, {}),
+      variante: offer ? {...variante,abasto:{id:offer.id,label:offer.label}} : variante,
+      importTaxUnitCents: offer?.taxCents || 0,
       precio,
-      precioOriginal: precio !== precioNormal ? precioNormal : 0,
-      subtotal: precio * cantidad,
+      precioOriginal: !offer && precio !== precioNormal ? precioNormal : 0,
+      subtotal: Math.round(precio * 100) * cantidad / 100,
       stock: Number(row.stock),
       imagenes: parseJson(row.imagenes, [])
     };
@@ -2017,7 +2031,7 @@ export async function getCartState(db, userId) {
 
   return {
     items,
-    total: items.reduce((sum, item) => sum + item.subtotal, 0)
+    total: items.reduce((sum, item) => sum + Math.round(item.subtotal * 100), 0) / 100
   };
 }
 
@@ -2033,6 +2047,7 @@ export async function buildCheckoutSummary(db, userId) {
       variante: item.variante || {},
       subtotal: item.subtotal
     })),
+    taxImportacion: cart.items.reduce((sum,item) => sum + item.importTaxUnitCents * item.cantidad, 0) / 100,
     total: cart.total
   };
 }

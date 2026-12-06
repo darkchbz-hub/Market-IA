@@ -47,7 +47,7 @@ export function CartProvider({ children }) {
       token,
       body: {
         productId,
-        cantidad: (currentItem?.cantidad || 0) + cantidad,
+        cantidad: variante?.abasto ? cantidad : (currentItem?.cantidad || 0) + cantidad,
         variante
       }
     });
