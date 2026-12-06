@@ -6600,26 +6600,33 @@ section.auth-layout.auth-layout--navidad {
 }
 .support-chat-messages .message--outgoing time { color: rgba(33, 12, 4, 0.62); }
 
-.support-typing-row { padding-top: 2px; }
+/* A message-shaped typing indicator, not a permanent part of the transcript. */
+.support-typing-status:has(.support-typing-row) { margin-top: 2px; }
 .support-typing {
-  display: flex;
-  gap: 5px;
-  align-items: center;
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: max-content;
   min-height: 38px;
-  padding: 10px 14px;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 15px;
+  border: 1px solid var(--support-glass-edge);
   border-radius: 17px 17px 17px 5px;
-  background: rgba(38, 56, 80, 0.96);
+  background: var(--support-incoming);
 }
-.support-typing i {
-  width: 6px;
-  height: 6px;
+.support-typing__dot {
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: #c4cddd;
-  animation: support-typing-bounce 900ms ease-in-out infinite;
+  background: var(--support-accent);
+  animation: support-typing-bounce 1.1s ease-in-out infinite;
 }
-.support-typing i:nth-child(2) { animation-delay: 120ms; }
-.support-typing i:nth-child(3) { animation-delay: 240ms; }
-@keyframes support-typing-bounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-4px); opacity: 1; } }
+.support-typing__dot:nth-child(2) { animation-delay: 120ms; }
+.support-typing__dot:nth-child(3) { animation-delay: 240ms; }
+@keyframes support-typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.62; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
 
 .support-empty-state {
   place-self: center;
@@ -6717,7 +6724,8 @@ section.auth-layout.auth-layout--navidad {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .support-typing i { animation: none; }
+  .support-typing__dot { animation: none; }
+  .support-chat-messages { scroll-behavior: auto; }
 }
 
 .support-chat-header__avatar {
@@ -7223,3 +7231,111 @@ body {background:radial-gradient(ellipse at 12% 0%, #244232,transparent 46%),#0b
   background:linear-gradient(100deg,#913e4b,#a34759);color:#fff8ec
 }
 @media(max-width:800px){.navidad-mobile-scene{max-width:90px;pointer-events:none}}
+
+/* Frosted support surfaces let the winter scene show through without fading text. */
+.chat-layout--support {
+  --support-glass: rgba(10, 21, 37, .46);
+  --support-card-glass: rgba(15, 28, 49, .61);
+  --support-glass-layer: rgba(28, 51, 80, .36);
+  --support-glass-edge: rgba(154, 190, 242, .42);
+  --support-chat-pattern: rgba(152, 187, 240, .12);
+  --support-ink: #f3f8ff;
+  --support-meta: #c3d4ea;
+  --support-accent: #aecbff;
+  --support-incoming: rgba(30, 53, 83, .88);
+  --support-outgoing: rgba(28, 77, 157, .91);
+}
+:root[data-theme="day"] .chat-layout--support {
+  --support-glass: rgba(250, 253, 255, .44);
+  --support-card-glass: rgba(244, 250, 255, .64);
+  --support-glass-layer: rgba(255, 255, 255, .46);
+  --support-glass-edge: rgba(44, 95, 166, .34);
+  --support-chat-pattern: rgba(56, 106, 170, .15);
+  --support-ink: #142e49;
+  --support-meta: #354e6a;
+  --support-accent: #1d4e9a;
+  --support-incoming: rgba(249, 252, 255, .91);
+  --support-outgoing: rgba(211, 231, 255, .91);
+}
+.chat-layout--support .chat-main,
+.chat-layout--support .chat-sidebar {
+  color: var(--support-ink);
+  background: var(--support-glass);
+  border-color: var(--support-glass-edge);
+  -webkit-backdrop-filter: blur(11px);
+  backdrop-filter: blur(11px);
+}
+.chat-layout--support :is(.support-bot-card, .support-conversation-card) {
+  background: var(--support-card-glass);
+  border-color: var(--support-glass-edge);
+}
+.chat-layout--support :is(.support-chat-header, .chat-form--support, .support-bot-option, .thread-card,
+                          .support-bot-card .pill, .support-empty-state, .support-date-separator span,
+                          .chat-form--support input, .support-attach-button, .support-attachment-preview,
+                          .support-attachment, .support-message-actions a, .support-followups button,
+                          .support-product-suggestions a, .support-bot-card__head .button,
+                          .chat-main .status-pill) {
+  color: var(--support-ink);
+  background: var(--support-glass-layer);
+  border-color: var(--support-glass-edge);
+}
+.chat-layout--support .support-bot-option.is-selected,
+.chat-layout--support .thread-card.is-active {
+  background: var(--support-outgoing);
+  border-color: var(--support-accent);
+  box-shadow: 0 0 0 1px var(--support-glass-edge);
+}
+.chat-layout--support :is(.section-label, .support-attach-button, .support-attachment-preview button,
+                          .support-product-suggestions small, .support-chat-messages .message strong) {
+  color: var(--support-accent);
+}
+.chat-layout--support :is(.support-chat-header__identity strong, .support-empty-state strong,
+                          .support-chat-messages .message p, .support-product-suggestions b) {
+  color: var(--support-ink);
+}
+.chat-layout--support :is(.support-chat-header__identity small, .support-bot-option__meta small,
+                          .support-chat-messages .message time, .support-rating, .support-date-separator,
+                          .support-empty-state p, .thread-card span, .chat-sidebar .muted-text) {
+  color: var(--support-meta);
+}
+.chat-layout--support .chat-form--support input::placeholder { color: var(--support-meta); opacity: 1; }
+.chat-layout--support .support-chat-messages {
+  background: radial-gradient(circle, var(--support-chat-pattern) 1px, transparent 1.5px) 0 0 / 28px 28px;
+}
+.chat-layout--support .support-chat-messages .message--incoming {
+  background: var(--support-incoming);
+  border-color: var(--support-glass-edge);
+}
+.chat-layout--support .support-chat-messages .message--outgoing {
+  background: var(--support-outgoing);
+  border-color: var(--support-glass-edge);
+}
+:root:not([data-theme="day"]) .chat-layout--support .support-chat-messages .message--outgoing strong,
+:root:not([data-theme="day"]) .chat-layout--support .support-chat-messages .message--outgoing time { color: #e2eeff; }
+.chat-layout--support .support-send-button {
+  color: #fff;
+  background: #194aa2;
+  border-color: #4d7bc5;
+}
+:root[data-theme="day"] .chat-layout--support .support-handoff-chip {
+  color: #154b39;
+  border-color: rgba(21, 75, 57, .35);
+}
+
+.support-assistant-setting {
+  grid-row: 4;
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 7px;
+  margin: 0 13px 10px;
+  color: var(--support-meta);
+  font-size: .73rem;
+  cursor: pointer;
+}
+.support-assistant-setting input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--support-accent);
+}

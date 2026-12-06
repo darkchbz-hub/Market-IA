@@ -96,6 +96,7 @@ export function ChatPage() {
   const [botEnabled, setBotEnabled] = useState(true);
   const [status, setStatus] = useState("Soporte activo");
   const [sending, setSending] = useState(false);
+  const [typingBot, setTypingBot] = useState(null);
   const [attachment, setAttachment] = useState(null);
 
   const selectedBot = getSelectedBot(selectedBotId);
@@ -175,8 +176,9 @@ export function ChatPage() {
   useEffect(() => {
     const box = messagesBoxRef.current;
     if (!box) return;
-    box.scrollTo({ top: box.scrollHeight, behavior: messages.length > 1 ? "smooth" : "auto" });
-  }, [messages.length, sending]);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    box.scrollTo({ top: box.scrollHeight, behavior: messages.length > 1 && !reduceMotion ? "smooth" : "instant" });
+  }, [messages.length, typingBot]);
 
   const sendCustomerBotMessage = async (messageText, forcedBotId = "") => {
     const userText = String(messageText || "").trim();
@@ -188,6 +190,9 @@ export function ChatPage() {
     setSending(true);
     const bot = getSelectedBot(forcedBotId || chooseBotForText(userText, selectedBot.id));
     setSelectedBotId(bot.id);
+    const activeReply = { name: bot.name, avatar: bot.avatar };
+    const endTyping = () => setTypingBot((current) => current === activeReply ? null : current);
+    setTypingBot(activeReply);
 
     const userMessage = {
       id: `local-user-${Date.now()}`,
@@ -219,7 +224,7 @@ export function ChatPage() {
             botId: bot.id,
             mensaje: attachment ? `${userText}\nEl cliente adjuntó ${attachment.name}; si requiere validación, escálalo a soporte humano.` : userText
           }
-        })
+        }).finally(endTyping)
       ]);
 
       setMessages((current) => [
@@ -238,6 +243,7 @@ export function ChatPage() {
     } catch (error) {
       setStatus(error.message || "No se pudo guardar el mensaje.");
     } finally {
+      endTyping();
       setSending(false);
     }
   };
@@ -308,15 +314,6 @@ export function ChatPage() {
     <section className="support-bot-card">
       <div className="support-bot-card__head">
         <strong>{isAdmin ? "Respuestas rapidas" : "Elige tu asistente IA"}</strong>
-        {!isAdmin && (
-          <button
-            type="button"
-            className="button button--ghost"
-            onClick={() => setBotEnabled((current) => !current)}
-          >
-            {botEnabled ? "Bot activo" : "Bot inactivo"}
-          </button>
-        )}
       </div>
 
       {!isAdmin && (
@@ -445,12 +442,19 @@ export function ChatPage() {
             <p>{isAdmin ? "Cuando un cliente escriba en soporte, la conversacion aparecera aqui." : "Escribe tu duda sobre pedidos, carrito, pagos o cuenta para empezar."}</p>
           </article>
         )}
-        {!isAdmin && botEnabled && sending && (
-          <div className="support-message-row is-incoming support-typing-row support-cat-moment">
-            <span className="support-message-avatar"><img src={selectedBot.avatar} alt="" /></span>
-            <div className="support-typing" aria-label={`${selectedBot.name} está escribiendo`}><i /><i /><i /></div>
-          </div>
-        )}
+        <div className="support-typing-status" role="status" aria-live="polite" aria-atomic="true">
+          {typingBot && (
+            <div className="support-message-row is-incoming support-typing-row support-cat-moment">
+              <span className="sr-only">{typingBot.name} está escribiendo</span>
+              <span className="support-message-avatar" aria-hidden="true"><img src={typingBot.avatar} alt="" /></span>
+              <span className="support-typing" aria-hidden="true">
+                <i className="support-typing__dot" />
+                <i className="support-typing__dot" />
+                <i className="support-typing__dot" />
+              </span>
+            </div>
+          )}
+        </div>
       </div>
 
       <form className="chat-form chat-form--support" onSubmit={handleSend}>
@@ -462,6 +466,16 @@ export function ChatPage() {
           {sending ? "Enviando..." : <><span>Enviar</span><b aria-hidden="true">➤</b></>}
         </button>
       </form>
+      {!isAdmin && (
+        <label className="support-assistant-setting">
+          <input
+            type="checkbox"
+            checked={botEnabled}
+            onChange={(event) => setBotEnabled(event.target.checked)}
+          />
+          Responder con asistente IA
+        </label>
+      )}
     </section>
   );
 
