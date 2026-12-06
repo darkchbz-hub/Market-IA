@@ -1,4 +1,4 @@
-export const SUPPORT_WHATSAPP_NUMBER = "529616205707";
+export const SUPPORT_WHATSAPP_NUMBER = "522202116801";
 export const INTERNATIONAL_SHIPPING_MESSAGE = "El costo del envio puede variar segun el producto.";
 export const INTERNATIONAL_CHECKOUT_MESSAGE =
   "Contactate con soporte para seguimiento de tu compra y pago del envio.";

@@ -4,6 +4,7 @@ import { apiFetch } from "../lib/api.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
 import { formatMexicoDateTime } from "../lib/date.js";
+import { SUPPORT_WHATSAPP_NUMBER } from "../lib/shipping.js";
 
 const THEME_STORAGE_KEY = "gc_theme";
 const LIGHT_THEME = "day";
@@ -326,9 +327,10 @@ export function AppShell() {
   }, [isAdmin]);
 
   const whatsappLink = siteData.general?.paymentLinks?.whatsapp || siteData.general?.whatsapp || "";
-  const supportHref = whatsappLink || "/chat";
+  const footerWhatsappHref = "https://wa.me/" + SUPPORT_WHATSAPP_NUMBER;
+  const supportHref = whatsappLink || footerWhatsappHref;
   const supportIsExternal = /^https?:\/\//i.test(supportHref);
-  const footerWhatsappHref = "https://wa.me/529616205707";
+
   const supportEmail = siteData.general?.supportEmail || "graycshop.26@gmail.com";
   const activeTrack = useMemo(() => {
     const tracks = Array.isArray(siteData.music) ? siteData.music : [];
