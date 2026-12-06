@@ -678,12 +678,12 @@ body:has(.marketplace) {
 }
 
 /* Product purchase buttons need blue-on-white contrast in daylight. */
-:root[data-theme="day"] #root .marketplace :is(.product-card__actions,.product-summary__actions,.purchase-panel) .button--ghost {
+:root[data-theme="day"] #root .marketplace :is(.product-card__actions,.product-summary__actions,.purchase-panel,.market-header .header-actions) .button--ghost {
   background:#f7fbff;
   color:#183f92;
   border-color:#789bdd;
 }
-:root[data-theme="day"] #root .marketplace :is(.product-card__actions,.product-summary__actions,.purchase-panel) .button--ghost:is(:hover,:focus-visible):not(:disabled) {
+:root[data-theme="day"] #root .marketplace :is(.product-card__actions,.product-summary__actions,.purchase-panel,.market-header .header-actions) .button--ghost:is(:hover,:focus-visible):not(:disabled) {
   background:#e4efff;
   color:#143279;
   border-color:#426ec8;
