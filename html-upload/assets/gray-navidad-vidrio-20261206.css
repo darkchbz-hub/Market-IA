@@ -483,3 +483,38 @@ body:has(.marketplace) {
   background:rgb(233 243 255 / 83%);
 }
 #root .marketplace .partner-strip .partner-logo-card :is(strong,span) {color:#132b4a;}
+
+
+/* Continue the winter glass palette on product information. */
+#root .marketplace .product-detail-info .product-info-row {
+  background:var(--gcs-panel-glass);
+  border-color:var(--gcs-panel-edge);
+  color:var(--gcs-panel-ink);
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+}
+#root .marketplace .product-info-row__head h2 {color:var(--gcs-panel-ink);}
+#root .marketplace .product-info-row__head .section-label {color:var(--gcs-panel-accent);}
+#root .marketplace .product-info-row__body .muted-text {color:var(--gcs-panel-muted);}
+#root .marketplace .product-info-row__body :is(.shipping-info-item,.feature-list li) {
+  background:var(--gcs-card-glass);
+  border-color:var(--gcs-product-edge);
+  color:var(--gcs-panel-ink);
+}
+
+/* White holiday badge; one gentle entrance and no layout movement. */
+#root .marketplace .market-header::after {
+  background:#fff;
+  color:#1746a4;
+  border-color:#a3c5ff;
+  box-shadow:0 3px 12px rgb(12 33 69 / 20%);
+}
+@media (prefers-reduced-motion:no-preference) {
+  #root .marketplace .market-header::after {
+    animation:gcs-holiday-badge-in 650ms ease-out both;
+  }
+  @keyframes gcs-holiday-badge-in {
+    from {opacity:0;transform:translateY(-4px);}
+    to {opacity:1;transform:translateY(0);}
+  }
+}
