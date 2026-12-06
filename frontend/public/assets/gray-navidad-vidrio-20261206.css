@@ -588,3 +588,38 @@ body:has(.marketplace) {
     to {opacity:1;clip-path:inset(0);}
   }
 }
+
+
+/* Shared winter tokens, including dialogs and pages outside the catalog. */
+:root[data-theme="day"] #root .marketplace {
+  --primary:#2350be;
+  --primary-strong:#193d99;
+}
+:root[data-theme="dark"] #root .marketplace {
+  --primary:#386bdd;
+  --primary-strong:#2452b7;
+  --accent-soft:#193555;
+  --overlay-bg:rgb(9 22 39 / 87%);
+}
+#root .marketplace .navidad-mobile-banner {
+  background:linear-gradient(110deg,#173b62,#1e4d87);
+  border-color:#8db3ea;
+  color:#f4f9ff;
+}
+#root .marketplace .auth-layout--navidad {
+  background:var(--gcs-panel-glass);
+  border-color:var(--gcs-panel-edge);
+}
+#root .marketplace .auth-layout--navidad .auth-copy {
+  background:linear-gradient(135deg,#183755,#244d77);
+  color:#f4f9ff;
+}
+#root .marketplace .auth-layout--navidad .auth-season-badge {
+  background:#284f76;
+  border-color:#89ace1;
+  color:#eef6ff;
+}
+#root .marketplace .auth-layout--navidad :is(.login-submit,.auth-register-actions .button--primary) {
+  background:#2350be;
+  color:#fff;
+}

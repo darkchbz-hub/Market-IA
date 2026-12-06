@@ -2252,7 +2252,7 @@ export function AdminPage() {
         <div className="admin-grid admin-coupons">
           <form className="section-card" onSubmit={saveCouponForm}>
             <div className="section-heading section-heading--compact"><div><p className="section-label">Promociones</p><h2>Crear cupón</h2></div></div>
-            <label>Código<input value={couponForm.code} onChange={(event) => setCouponForm((current) => ({ ...current, code: event.target.value.toUpperCase().replace(/\s/g, "") }))} placeholder="HALLOWEEN20" minLength="3" maxLength="24" required /></label>
+            <label>Código<input value={couponForm.code} onChange={(event) => setCouponForm((current) => ({ ...current, code: event.target.value.toUpperCase().replace(/\s/g, "") }))} placeholder="INVIERNO20" minLength="3" maxLength="24" required /></label>
             <div className="form-grid">
               <label>Descuento (%)<input type="number" min="1" max="100" value={couponForm.percentage} onChange={(event) => setCouponForm((current) => ({ ...current, percentage: event.target.value }))} required /></label>
               <label>Límite de usos<input type="number" min="0" value={couponForm.maxUses} onChange={(event) => setCouponForm((current) => ({ ...current, maxUses: event.target.value }))} /><small>0 significa usos ilimitados.</small></label>
