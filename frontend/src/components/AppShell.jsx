@@ -586,6 +586,11 @@ export function AppShell() {
             </div>
           </div>
         )}
+        <div key={location.pathname} className="gcs-holiday-welcome">
+          <span className="gcs-holiday-santa" aria-hidden="true"></span>
+          <span className="gcs-holiday-spark" aria-hidden="true"></span>
+          <span className="gcs-holiday-copy">Navidad en Gray C Shop &middot; Encuentra tus regalos</span>
+        </div>
       </header>
 
       <div className="market-main-shell">

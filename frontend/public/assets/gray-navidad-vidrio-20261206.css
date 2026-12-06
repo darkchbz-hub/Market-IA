@@ -518,3 +518,73 @@ body:has(.marketplace) {
     to {opacity:1;transform:translateY(0);}
   }
 }
+
+
+/* Route-keyed welcome: Santa arrives, casts a sparkle, then leaves the white badge. */
+#root .marketplace .market-header::after {content:none;}
+#root .market-header .gcs-holiday-welcome {
+  position:absolute;
+  z-index:2;
+  right:max(16px,calc((100% - 1184px) / 2));
+  bottom:8px;
+  width:max-content;
+  max-width:43vw;
+  pointer-events:none;
+}
+.gcs-holiday-copy {
+  display:block;
+  box-sizing:border-box;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  border:1px solid #a3c5ff;
+  border-radius:999px;
+  padding:4px 9px;
+  background:#fff;
+  color:#1746a4;
+  box-shadow:0 3px 12px rgb(12 33 69 / 20%);
+  font:800 .63rem/1.35 var(--gcs-title);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.gcs-holiday-santa,.gcs-holiday-spark {display:none;}
+@media (max-width:999px) {
+  #root .market-header .gcs-holiday-welcome {position:relative;bottom:auto;right:auto;margin:0 12px 5px auto;max-width:calc(100% - 24px);}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .gcs-holiday-santa,.gcs-holiday-spark {display:block;position:absolute;pointer-events:none;}
+  .gcs-holiday-santa {
+    z-index:2;
+    bottom:0;
+    right:4px;
+    width:42px;
+    height:42px;
+    background:url("/assets/gray-santa-magia.svg") center/contain no-repeat;
+    animation:gcs-santa-visit 1.55s ease-in-out both;
+  }
+  .gcs-holiday-spark {
+    z-index:3;
+    bottom:25px;
+    right:0;
+    width:16px;
+    height:16px;
+    background:#e3f3ff;
+    clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+    animation:gcs-santa-spark 620ms 450ms ease-out both;
+  }
+  .gcs-holiday-copy {animation:gcs-santa-reveal 440ms 730ms ease-out both;}
+  @keyframes gcs-santa-visit {
+    0% {opacity:0;transform:translate(-32px,5px) scale(.7);}
+    23%,45% {opacity:1;transform:translate(0,0) scale(1);}
+    58% {opacity:1;transform:translate(0,-3px) rotate(9deg);}
+    100% {opacity:0;transform:translate(0,-21px) scale(.55);}
+  }
+  @keyframes gcs-santa-spark {
+    0%,100% {opacity:0;transform:scale(.4) rotate(-18deg);}
+    42% {opacity:1;transform:scale(1.4) rotate(26deg);}
+  }
+  @keyframes gcs-santa-reveal {
+    from {opacity:0;clip-path:inset(0 0 0 100% round 999px);}
+    to {opacity:1;clip-path:inset(0);}
+  }
+}
