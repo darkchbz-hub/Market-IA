@@ -623,3 +623,48 @@ body:has(.marketplace) {
   background:#2350be;
   color:#fff;
 }
+
+
+/* Store mascots: purely decorative and never capture pointer events. */
+#root .searchbar .gcs-search-submit {position:relative;overflow:visible;}
+#root .searchbar .gcs-pantera,
+#root .magic-dock__button--support .gcs-pelusa {
+  position:absolute;
+  height:auto;
+  max-width:none;
+  pointer-events:none;
+  user-select:none;
+  object-fit:contain;
+  z-index:1;
+  filter:drop-shadow(0 3px 3px rgb(7 24 46 / 28%));
+}
+#root .searchbar .gcs-pantera {
+  top:calc(100% - 4px);
+  left:50%;
+  width:44px;
+  opacity:0;
+  transform:translate(-50%,-9px);
+}
+#root .searchbar .gcs-pantera--peek {animation:gcs-pantera-peek 1.45s ease-in-out both;}
+@keyframes gcs-pantera-peek {
+  0% {opacity:0;transform:translate(-50%,-9px) scale(.88);}
+  22%,70% {opacity:1;transform:translate(-50%,0) scale(1);}
+  100% {opacity:0;transform:translate(-50%,-8px) scale(.93);}
+}
+#root .magic-dock__button--support .gcs-pelusa {
+  width:55px;
+  left:50%;
+  bottom:calc(100% - 8px);
+  transform:translateX(-50%);
+}
+@media (max-width:600px) {
+  #root .searchbar .gcs-pantera {width:37px;}
+  #root .magic-dock__button--support .gcs-pelusa {width:46px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  #root .searchbar .gcs-pantera--peek {animation:gcs-pantera-still .85s step-end both;}
+  @keyframes gcs-pantera-still {
+    from {opacity:1;transform:translate(-50%,0);}
+    to {opacity:0;transform:translate(-50%,0);}
+  }
+}
