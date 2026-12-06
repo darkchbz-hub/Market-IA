@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 61">
+<defs>
+  <linearGradient id="fur" x1="0" y1="0" x2=".2" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#8b96a5"/><stop offset="1" stop-color="#505963"/></linearGradient>
+  <linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8793a2"/><stop offset="1" stop-color="#56616d"/></linearGradient>
+  <style>
+  .shadow{fill:#192f45;opacity:.2}
+  .far,.near{fill:none;stroke-linecap:round;stroke-width:6}
+  .far{stroke:#4d5662}.near{stroke:#697482}
+  .a,.b,.c,.d{transform-box:view-box;animation:stride .47s ease-in-out infinite alternate}
+  .a{transform-origin:51px 38px;animation-delay:-.20s}.b{transform-origin:89px 37px}
+  .c{transform-origin:50px 40px}.d{transform-origin:87px 39px;animation-delay:-.20s}
+  .tail{transform-origin:41px 33px;animation:sway .7s ease-in-out infinite alternate}
+  @keyframes stride{from{transform:rotate(-23deg)}to{transform:rotate(22deg)}}
+  @keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+  @media (prefers-reduced-motion:reduce){.a,.b,.c,.d,.tail{animation:none}}
+  </style>
+</defs>
+<ellipse class="shadow" cx="75" cy="56" rx="41" ry="3"/>
+<path class="far a" d="M51 36l2 11-5 6h5"/>
+<path class="far b" d="M89 35l-2 11 3 7h5"/>
+<g class="tail"><path d="M43 34C26 36 13 30 12 20 11 12 7 10 4 13" fill="none" stroke="#48535f" stroke-width="8" stroke-linecap="round"/><path d="M43 33C26 35 15 29 14 20 13 12 9 11 6 13" fill="none" stroke="#74808e" stroke-width="4.5" stroke-linecap="round"/></g>
+<path d="M40 42c-8-3-10-17-3-21 8-5 14 0 25-1 10 0 19-3 29-1l8 7-3 14c-7 6-19 5-32 4-10-1-16 2-24-2z" fill="url(#fur)" stroke="#465362" stroke-width="1.7"/>
+<path class="near c" d="M50 39c0 4 3 6 2 9l-3 6h6"/>
+<path class="near d" d="M86 37c-1 4-2 7-1 11l3 6h5"/>
+<path d="M88 29c-4-6-4-16-2-23l10 9c3-1 7-1 11 0l5-8c4 6 5 12 5 18l5 6c-1 5-6 9-14 10-8 1-17-2-20-12z" fill="url(#face)" stroke="#44505e" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M88 10l5 7-5 2zM112 12l-3 6 6 2z" fill="#657181"/>
+<path d="M102 24c2-2 5-2 7 0-2 4-5 4-7 0z" fill="#d9bb78" stroke="#45515c" stroke-width=".8"/>
+<path d="M106 23v3" stroke="#384354" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M119 29l3 2-4 2-2-2z" fill="#33404d"/>
+<path d="M118 34c-3 1-5 1-7 0m-2-3-7 1m7 2-8 2" fill="none" stroke="#aab4bd" stroke-width=".65" stroke-linecap="round"/>
+</svg>

@@ -329,7 +329,9 @@ export function AppShell() {
   }, [isAdmin]);
 
   const footerWhatsappHref = "https://wa.me/" + SUPPORT_WHATSAPP_NUMBER;
-  const supportHref = footerWhatsappHref;
+  const configuredWhatsApp = siteData.general?.paymentLinks?.whatsapp || siteData.general?.whatsapp || "";
+  const isRetiredWhatsApp = /(?:^|\D)(?:521?)?9616205707(?:\D|$)/.test(configuredWhatsApp);
+  const supportHref = configuredWhatsApp && !isRetiredWhatsApp ? configuredWhatsApp : footerWhatsappHref;
   const supportIsExternal = /^https?:\/\//i.test(supportHref);
 
   const supportEmail = siteData.general?.supportEmail || "graycshop.26@gmail.com";
@@ -485,8 +487,11 @@ export function AppShell() {
             />
             <button type="submit" className="gcs-search-submit">
               Buscar
-              <img key={panteraVisit} className={`gcs-pantera${panteraVisit ? " gcs-pantera--peek" : ""}`} src="/assets/gray-pantera.png" width="107" height="112" alt="" draggable="false" />
+
             </button>
+            <span className="gcs-pantera-track" aria-hidden="true">
+              <img key={panteraVisit} className={`gcs-pantera${panteraVisit ? " gcs-pantera--walk" : ""}`} src="/assets/gray-pantera-caminata.svg" width="126" height="61" alt="" draggable="false" />
+            </span>
             {searchFocused && search.trim().length >= 2 && (
               <div className="search-suggestions">
                 <div className="search-suggestions__top">

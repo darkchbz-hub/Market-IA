@@ -625,46 +625,66 @@ body:has(.marketplace) {
 }
 
 
-/* Store mascots: purely decorative and never capture pointer events. */
-#root .searchbar .gcs-search-submit {position:relative;overflow:visible;}
-#root .searchbar .gcs-pantera,
-#root .magic-dock__button--support .gcs-pelusa {
+/* Mascots never intercept the search or WhatsApp controls. */
+#root .searchbar .gcs-pantera-track {
   position:absolute;
+  inset:0 0 0 0;
+  z-index:2;
+  pointer-events:none;
+  border-radius:inherit;
+  overflow:hidden;
+}
+#root .searchbar .gcs-pantera {
+  position:absolute;
+  width:72px;
   height:auto;
   max-width:none;
+  bottom:2px;
+  left:5px;
+  opacity:0;
+  pointer-events:none;
+  user-select:none;
+}
+#root .searchbar .gcs-pantera--walk {animation:gcs-pantera-cross 1.85s linear both;}
+@keyframes gcs-pantera-cross {
+  0% {left:4px;opacity:0;}
+  9%,90% {opacity:1;}
+  100% {left:calc(100% - 74px);opacity:0;}
+}
+#root .magic-dock__button--support .gcs-pelusa {
+  position:absolute;
+  width:55px;
+  height:auto;
+  max-width:none;
+  left:50%;
+  bottom:calc(100% - 8px);
+  transform:translateX(-50%);
   pointer-events:none;
   user-select:none;
   object-fit:contain;
   z-index:1;
   filter:drop-shadow(0 3px 3px rgb(7 24 46 / 28%));
 }
-#root .searchbar .gcs-pantera {
-  top:calc(100% - 4px);
-  left:50%;
-  width:44px;
-  opacity:0;
-  transform:translate(-50%,-9px);
-}
-#root .searchbar .gcs-pantera--peek {animation:gcs-pantera-peek 1.45s ease-in-out both;}
-@keyframes gcs-pantera-peek {
-  0% {opacity:0;transform:translate(-50%,-9px) scale(.88);}
-  22%,70% {opacity:1;transform:translate(-50%,0) scale(1);}
-  100% {opacity:0;transform:translate(-50%,-8px) scale(.93);}
-}
-#root .magic-dock__button--support .gcs-pelusa {
-  width:55px;
-  left:50%;
-  bottom:calc(100% - 8px);
-  transform:translateX(-50%);
-}
 @media (max-width:600px) {
-  #root .searchbar .gcs-pantera {width:37px;}
+  #root .searchbar .gcs-pantera {width:59px;}
   #root .magic-dock__button--support .gcs-pelusa {width:46px;}
 }
 @media (prefers-reduced-motion:reduce) {
-  #root .searchbar .gcs-pantera--peek {animation:gcs-pantera-still .85s step-end both;}
+  #root .searchbar .gcs-pantera--walk {animation:gcs-pantera-still .85s step-end both;}
   @keyframes gcs-pantera-still {
-    from {opacity:1;transform:translate(-50%,0);}
-    to {opacity:0;transform:translate(-50%,0);}
+    from {opacity:1;left:calc(100% - 74px);}
+    to {opacity:0;left:calc(100% - 74px);}
   }
+}
+
+/* Product purchase buttons need blue-on-white contrast in daylight. */
+:root[data-theme="day"] #root .marketplace :is(.product-card__actions,.product-summary__actions,.purchase-panel) .button--ghost {
+  background:#f7fbff;
+  color:#183f92;
+  border-color:#789bdd;
+}
+:root[data-theme="day"] #root .marketplace :is(.product-card__actions,.product-summary__actions,.purchase-panel) .button--ghost:is(:hover,:focus-visible):not(:disabled) {
+  background:#e4efff;
+  color:#143279;
+  border-color:#426ec8;
 }
