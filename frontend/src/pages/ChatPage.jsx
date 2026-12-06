@@ -83,6 +83,8 @@ function chooseBotForText(text, fallbackBotId = "grayce") {
   return fallbackBotId;
 }
 
+const SUPPORT_ONLINE = "Soporte en línea";
+
 export function ChatPage() {
   const { token, user, isAdmin } = useAuth();
   const refreshTimerRef = useRef(null);
@@ -94,7 +96,7 @@ export function ChatPage() {
   const [draft, setDraft] = useState("");
   const [selectedBotId, setSelectedBotId] = useState(() => window.localStorage.getItem("gc_support_bot") || "grayce");
   const [botEnabled, setBotEnabled] = useState(true);
-  const [status, setStatus] = useState("Soporte activo");
+  const [status, setStatus] = useState(SUPPORT_ONLINE);
   const [sending, setSending] = useState(false);
   const [typingBot, setTypingBot] = useState(null);
   const [attachment, setAttachment] = useState(null);
@@ -154,7 +156,7 @@ export function ChatPage() {
           await loadThreads();
         }
         await loadMessages(selectedUserId);
-        setStatus("Soporte activo");
+        setStatus(SUPPORT_ONLINE);
       } catch (error) {
         setStatus(error.message || "No se pudo sincronizar soporte.");
       }
@@ -279,7 +281,7 @@ export function ChatPage() {
       if (isAdmin) {
         await loadThreads();
       }
-      setStatus("Soporte activo");
+      setStatus(SUPPORT_ONLINE);
     } catch (error) {
       setStatus(error.message || "No se pudo enviar el mensaje.");
     } finally {
@@ -516,7 +518,10 @@ export function ChatPage() {
             <p className="section-label">Soporte</p>
             <h2>{isAdmin ? "Atencion al cliente" : "Chat de soporte inteligente"}</h2>
           </div>
-          <span className="status-pill">{status}</span>
+          <span className="status-pill support-status-pill">
+            {status === SUPPORT_ONLINE && <span className="support-status-pill__led" aria-hidden="true" />}
+            {status}
+          </span>
         </div>
 
         {!isAdmin ? (
