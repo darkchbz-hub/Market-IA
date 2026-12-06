@@ -328,9 +328,8 @@ export function AppShell() {
     return core;
   }, [isAdmin]);
 
-  const whatsappLink = siteData.general?.paymentLinks?.whatsapp || siteData.general?.whatsapp || "";
   const footerWhatsappHref = "https://wa.me/" + SUPPORT_WHATSAPP_NUMBER;
-  const supportHref = whatsappLink || footerWhatsappHref;
+  const supportHref = footerWhatsappHref;
   const supportIsExternal = /^https?:\/\//i.test(supportHref);
 
   const supportEmail = siteData.general?.supportEmail || "graycshop.26@gmail.com";
