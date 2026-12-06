@@ -78,7 +78,7 @@ export function ForgotPasswordPage() {
   };
 
   return (
-    <section className="auth-layout auth-layout--halloween auth-layout--recovery">
+    <section className="auth-layout auth-layout--navidad auth-layout--recovery">
       <div className="auth-copy">
         <Link to="/login" className="auth-back-home">← Volver a iniciar sesión</Link>
         <div className="auth-season-badge"><span>✦</span> Recuperación segura</div>

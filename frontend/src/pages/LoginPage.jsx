@@ -30,10 +30,10 @@ export function LoginPage() {
   };
 
   return (
-    <section className="auth-layout auth-layout--halloween auth-layout--login">
+    <section className="auth-layout auth-layout--navidad auth-layout--login">
       <div className="auth-copy">
         <Link to="/" className="auth-back-home">← Volver a la tienda</Link>
-        <div className="auth-season-badge"><span>✦</span> Temporada Halloween</div>
+        <div className="auth-season-badge"><span>✦</span> Temporada navideña</div>
         <div className="auth-logo-lockup">
           <img src="/assets/gray-c-shop-logo.png?v=20260514-2" alt="Gray C Shop" />
           <span><strong>Gray C Shop</strong><small>Acceso privado a tu experiencia</small></span>

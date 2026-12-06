@@ -297,7 +297,7 @@ export function RegisterPage() {
   };
 
   return (
-    <section className="auth-layout auth-layout--halloween auth-layout--register">
+    <section className="auth-layout auth-layout--navidad auth-layout--register">
       <div className="auth-copy">
         <Link to="/" className="auth-back-home">← Volver a la tienda</Link>
         <div className="auth-season-badge"><span>✦</span> Únete esta temporada</div>

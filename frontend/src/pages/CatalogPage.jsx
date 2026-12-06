@@ -273,10 +273,10 @@ export function CatalogPage() {
           </button>
         </div>
 
-        <div className="halloween-mobile-banner" aria-label="Temporada de Halloween">
-          <span aria-hidden="true">🎃</span>
-          <p><strong>Temporada Halloween</strong><small>Encuentra tus favoritos antes de que desaparezcan.</small></p>
-          <span aria-hidden="true">🦇</span>
+        <div className="navidad-mobile-banner" aria-label="Temporada de Navidad">
+          <span aria-hidden="true">✦</span>
+          <p><strong>Temporada navideña</strong><small>Encuentra regalos para quienes más quieres.</small></p>
+          <span aria-hidden="true">✦</span>
         </div>
 
         <div className="pill-row">

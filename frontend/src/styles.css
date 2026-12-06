@@ -27,8 +27,8 @@
   --overlay-bg: rgba(236, 242, 248, 0.76);
 }
 
-/* Halloween authentication experience */
-.auth-layout--halloween {
+/* Navidad authentication experience */
+.auth-layout--navidad {
   position: relative;
   z-index: 3;
   width: min(1180px, calc(100% - 32px));
@@ -44,7 +44,7 @@
   box-shadow: 0 32px 80px rgba(5, 1, 10, 0.5);
 }
 
-.auth-layout--halloween::before {
+.auth-layout--navidad::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -55,7 +55,7 @@
     radial-gradient(circle at 88% 82%, rgba(150, 72, 188, 0.16), transparent 25%);
 }
 
-.auth-layout--halloween .auth-copy {
+.auth-layout--navidad .auth-copy {
   position: relative;
   display: flex;
   min-width: 0;
@@ -70,15 +70,15 @@
     linear-gradient(145deg, #31183f 0%, #1a0e29 57%, #100919 100%);
 }
 
-.auth-layout--halloween .auth-copy::before,
-.auth-layout--halloween .auth-copy::after {
+.auth-layout--navidad .auth-copy::before,
+.auth-layout--navidad .auth-copy::after {
   content: "";
   position: absolute;
   pointer-events: none;
   border-radius: 50%;
 }
 
-.auth-layout--halloween .auth-copy::before {
+.auth-layout--navidad .auth-copy::before {
   top: -68px;
   right: -64px;
   width: 230px;
@@ -87,7 +87,7 @@
   box-shadow: 0 0 80px rgba(255, 123, 31, 0.12) inset;
 }
 
-.auth-layout--halloween .auth-copy::after {
+.auth-layout--navidad .auth-copy::after {
   right: -75px;
   bottom: -95px;
   width: 270px;
@@ -149,12 +149,12 @@
 .auth-logo-lockup strong { color: #fff8f0; font-family: var(--font-title); font-size: 1rem; }
 .auth-logo-lockup small { margin-top: 3px; color: #bda9c5; font-size: 0.75rem; }
 
-.auth-layout--halloween .auth-copy .section-label {
+.auth-layout--navidad .auth-copy .section-label {
   margin-bottom: 12px;
   color: #ff9a45;
 }
 
-.auth-layout--halloween .auth-copy h1 {
+.auth-layout--navidad .auth-copy h1 {
   max-width: 10ch;
   color: #fff8f0;
   font-size: clamp(2.7rem, 4.4vw, 4.8rem);
@@ -162,7 +162,7 @@
   text-wrap: balance;
 }
 
-.auth-layout--halloween .auth-copy > p:not(.section-label) {
+.auth-layout--navidad .auth-copy > p:not(.section-label) {
   max-width: 42ch;
   margin: 20px 0 0;
   color: #cdbbd3;
@@ -216,7 +216,7 @@
   font-size: 1.2rem;
 }
 
-.auth-layout--halloween > .auth-card {
+.auth-layout--navidad > .auth-card {
   align-content: center;
   width: 100%;
   max-width: none;
@@ -244,7 +244,7 @@
   text-transform: uppercase;
 }
 
-.auth-layout--halloween > .auth-card h2 {
+.auth-layout--navidad > .auth-card h2 {
   color: #fff8f1;
   font-size: clamp(1.85rem, 3vw, 2.65rem);
 }
@@ -255,15 +255,15 @@
   line-height: 1.5;
 }
 
-.auth-layout--halloween .auth-card label {
+.auth-layout--navidad .auth-card label {
   color: #f5eaf4;
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.02em;
 }
 
-.auth-layout--halloween .auth-card input,
-.auth-layout--halloween .auth-card select {
+.auth-layout--navidad .auth-card input,
+.auth-layout--navidad .auth-card select {
   min-height: 48px;
   border: 1px solid rgba(255, 188, 120, 0.23);
   border-radius: 14px;
@@ -272,18 +272,18 @@
   box-shadow: inset 0 1px rgba(255, 255, 255, 0.035);
 }
 
-.auth-layout--halloween .auth-card input:focus,
-.auth-layout--halloween .auth-card select:focus {
+.auth-layout--navidad .auth-card input:focus,
+.auth-layout--navidad .auth-card select:focus {
   border-color: #ff9340;
   box-shadow: 0 0 0 3px rgba(255, 132, 42, 0.12);
   outline: none;
 }
 
-.auth-layout--halloween .auth-card input::placeholder { color: #7f7188; }
-.auth-layout--halloween .password-eye { color: #ffc17e; }
+.auth-layout--navidad .auth-card input::placeholder { color: #7f7188; }
+.auth-layout--navidad .password-eye { color: #ffc17e; }
 
-.auth-layout--halloween .login-submit,
-.auth-layout--halloween .auth-register-actions .button {
+.auth-layout--navidad .login-submit,
+.auth-layout--navidad .auth-register-actions .button {
   width: 100%;
   min-height: 50px;
   justify-content: center;
@@ -292,14 +292,14 @@
   box-shadow: 0 12px 26px rgba(225, 78, 13, 0.24);
 }
 
-.auth-layout--halloween .password-recovery-panel {
+.auth-layout--navidad .password-recovery-panel {
   border: 1px solid rgba(185, 119, 211, 0.24);
   border-radius: 17px;
   padding: 14px 16px;
   background: rgba(141, 70, 168, 0.08);
 }
 
-.auth-layout--halloween .password-recovery-panel summary {
+.auth-layout--navidad .password-recovery-panel summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -308,26 +308,26 @@
   list-style: none;
 }
 
-.auth-layout--halloween .password-recovery-panel summary::-webkit-details-marker { display: none; }
-.auth-layout--halloween .password-recovery-panel summary small { color: #ffad67; font-size: 0.74rem; }
-.auth-layout--halloween .auth-switch-link { margin: 5px 0 0; text-align: center; }
-.auth-layout--halloween .auth-switch-link a { color: #ffab62; font-weight: 850; }
+.auth-layout--navidad .password-recovery-panel summary::-webkit-details-marker { display: none; }
+.auth-layout--navidad .password-recovery-panel summary small { color: #ffad67; font-size: 0.74rem; }
+.auth-layout--navidad .auth-switch-link { margin: 5px 0 0; text-align: center; }
+.auth-layout--navidad .auth-switch-link a { color: #ffab62; font-weight: 850; }
 
-.auth-layout--halloween .checkbox-chip {
+.auth-layout--navidad .checkbox-chip {
   border: 1px solid rgba(255, 183, 109, 0.16);
   border-radius: 14px;
   padding: 12px;
   background: rgba(255, 255, 255, 0.025);
 }
 
-.auth-layout--halloween .checkbox-chip input { min-height: 18px; }
+.auth-layout--navidad .checkbox-chip input { min-height: 18px; }
 
-.auth-layout--halloween .modal-overlay {
+.auth-layout--navidad .modal-overlay {
   position: fixed;
   z-index: 100;
 }
 
-.auth-layout--halloween .auth-card--modal {
+.auth-layout--navidad .auth-card--modal {
   border-color: rgba(255, 169, 82, 0.3);
   background:
     radial-gradient(circle at 90% 6%, rgba(255, 126, 34, 0.15), transparent 30%),
@@ -337,7 +337,7 @@
 }
 
 @media (max-width: 800px) {
-  .auth-layout--halloween {
+  .auth-layout--navidad {
     width: min(100% - 20px, 620px);
     margin: 2px auto 96px;
     grid-template-columns: 1fr;
@@ -345,7 +345,7 @@
     border-radius: 24px;
   }
 
-  .auth-layout--halloween .auth-copy {
+  .auth-layout--navidad .auth-copy {
     min-height: 390px;
     padding: 64px 24px 40px;
     border-right: 0;
@@ -356,16 +356,16 @@
   .auth-back-home { top: 20px; left: 24px; }
   .auth-logo-lockup { margin-bottom: 22px; }
   .auth-logo-lockup img { width: 54px; height: 50px; }
-  .auth-layout--halloween .auth-copy h1 { max-width: 12ch; font-size: clamp(2.25rem, 11vw, 3.25rem); }
-  .auth-layout--halloween .auth-copy > p:not(.section-label) { font-size: 0.92rem; line-height: 1.55; }
+  .auth-layout--navidad .auth-copy h1 { max-width: 12ch; font-size: clamp(2.25rem, 11vw, 3.25rem); }
+  .auth-layout--navidad .auth-copy > p:not(.section-label) { font-size: 0.92rem; line-height: 1.55; }
   .auth-benefit-list { display: none; }
   .auth-night-scene { top: 54px; right: 16px; transform: scale(0.72); transform-origin: top right; }
 
-  .auth-layout--halloween > .auth-card {
+  .auth-layout--navidad > .auth-card {
     padding: 28px 20px 34px;
   }
 
-  .auth-layout--halloween .form-grid--wide { grid-template-columns: 1fr; }
+  .auth-layout--navidad .form-grid--wide { grid-template-columns: 1fr; }
 }
 
 /* Footer navigation: compact on desktop, collapsible on mobile. */
@@ -672,7 +672,7 @@ body .market-footer {
   }
   :root[data-theme="day"] .hero-panel--primary .eyebrow { color: #687382; }
 
-  .halloween-mobile-scene {
+  .navidad-mobile-scene {
     right: 4px;
     bottom: calc(80px + env(safe-area-inset-bottom));
     z-index: 1;
@@ -699,11 +699,11 @@ body .market-footer {
   .magic-dock,
   .command-overlay,
   .notification-panel,
-  .halloween-desktop-host,
+  .navidad-desktop-host,
   .invoice-toolbar { display: none !important; }
   .market-content { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
-  .halloween-mobile-scene { display: block !important; position: fixed !important; right: 5mm !important; bottom: 5mm !important; width: 24mm !important; z-index: 2 !important; opacity: .9 !important; animation: none !important; }
-  .halloween-mobile-scene img { width: 100% !important; height: auto !important; }
+  .navidad-mobile-scene { display: block !important; position: fixed !important; right: 5mm !important; bottom: 5mm !important; width: 24mm !important; z-index: 2 !important; opacity: .9 !important; animation: none !important; }
+  .navidad-mobile-scene img { width: 100% !important; height: auto !important; }
   .invoice-page { width: 100%; }
   .invoice-sheet { border-radius: 0; padding: 9mm 10mm; font-size: 8.5pt; box-shadow: none; }
   .invoice-header { grid-template-columns: 55px minmax(0,1fr) minmax(130px,.48fr); gap: 11px; border-bottom-width: 2px; padding-bottom: 10px; }
@@ -2415,15 +2415,15 @@ textarea {
   right: -12px;
 }
 
-.halloween-mobile-banner {
+.navidad-mobile-banner {
   display: none;
 }
 
-.halloween-mobile-scene {
+.navidad-mobile-scene {
   display: none;
 }
 
-.halloween-desktop-host {
+.navidad-desktop-host {
   display: none;
 }
 
@@ -2463,7 +2463,7 @@ textarea {
   }
 
   .market-header::after {
-    content: "Noche de Halloween · ofertas que encantan";
+    content: "Navidad en Gray C Shop · Encuentra tus regalos";
     position: absolute;
     right: 24px;
     bottom: -16px;
@@ -2498,7 +2498,7 @@ textarea {
   .button--primary { background: linear-gradient(135deg, #fa8528, #d94f11); color: #24101e; }
   .button--ghost { color: #fff1e5; border-color: rgba(255, 178, 99, 0.34); background: rgba(255, 255, 255, 0.06); }
 
-  .halloween-desktop-host {
+  .navidad-desktop-host {
     position: fixed;
     right: -36px;
     bottom: -30px;
@@ -2508,17 +2508,17 @@ textarea {
     pointer-events: none;
     opacity: 0.7;
     filter: drop-shadow(0 18px 28px rgba(4, 1, 8, 0.45));
-    animation: desktop-halloween-sway 7s ease-in-out infinite;
+    animation: desktop-navidad-sway 7s ease-in-out infinite;
   }
 
-  .halloween-desktop-host img { display: block; width: 100%; height: auto; }
+  .navidad-desktop-host img { display: block; width: 100%; height: auto; }
   .market-main-shell,
   .breadcrumbs,
   .market-footer { position: relative; z-index: 2; }
 
   .market-header { position: sticky; top: 0; z-index: 40; }
 
-  @keyframes desktop-halloween-sway {
+  @keyframes desktop-navidad-sway {
     0%, 100% { transform: translateY(0) rotate(-0.5deg); }
     50% { transform: translateY(-12px) rotate(0.8deg); }
   }
@@ -4762,7 +4762,7 @@ textarea {
     color: #fff7ed;
   }
 
-  /* Catalogo Halloween: una reticula real para que los productos no queden comprimidos. */
+  /* Catalogo Navidad: una reticula real para que los productos no queden comprimidos. */
   .catalog-shell .section-card--spotlight {
     overflow: visible;
     border-color: rgba(255, 119, 31, 0.35);
@@ -4781,7 +4781,7 @@ textarea {
     color: #ffad5b;
   }
 
-  .halloween-mobile-banner {
+  .navidad-mobile-banner {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
@@ -4794,19 +4794,19 @@ textarea {
     color: #fff7ec;
   }
 
-  .halloween-mobile-banner > span {
+  .navidad-mobile-banner > span {
     font-size: 1.35rem;
   }
 
-  .halloween-mobile-banner p,
-  .halloween-mobile-banner strong,
-  .halloween-mobile-banner small {
+  .navidad-mobile-banner p,
+  .navidad-mobile-banner strong,
+  .navidad-mobile-banner small {
     margin: 0;
     display: block;
   }
 
-  .halloween-mobile-banner strong { font-size: 0.82rem; }
-  .halloween-mobile-banner small { margin-top: 2px; color: #f8c99a; font-size: 0.69rem; line-height: 1.25; }
+  .navidad-mobile-banner strong { font-size: 0.82rem; }
+  .navidad-mobile-banner small { margin-top: 2px; color: #f8c99a; font-size: 0.69rem; line-height: 1.25; }
 
   .catalog-shell .pill-row {
     display: flex;
@@ -5241,7 +5241,7 @@ textarea {
     line-height: 1;
   }
 
-  /* Tema Halloween para toda la experiencia movil. El escritorio conserva su tema actual. */
+  /* Tema Navidad para toda la experiencia movil. El escritorio conserva su tema actual. */
   :root {
     --bg: #120d1b;
     --bg-soft: #21142a;
@@ -5337,7 +5337,7 @@ textarea {
     display: none;
   }
 
-  .halloween-mobile-scene {
+  .navidad-mobile-scene {
     position: fixed;
     right: -18px;
     bottom: calc(74px + env(safe-area-inset-bottom));
@@ -5346,16 +5346,16 @@ textarea {
     width: min(40vw, 172px);
     pointer-events: none;
     filter: drop-shadow(0 10px 18px rgba(7, 2, 13, 0.34));
-    animation: halloween-float 5s ease-in-out infinite;
+    animation: navidad-float 5s ease-in-out infinite;
   }
 
-  .halloween-mobile-scene img {
+  .navidad-mobile-scene img {
     display: block;
     width: 100%;
     height: auto;
   }
 
-  @keyframes halloween-float {
+  @keyframes navidad-float {
     0%, 100% { transform: translateY(0) rotate(-1deg); }
     50% { transform: translateY(-8px) rotate(1deg); }
   }
@@ -5433,7 +5433,7 @@ textarea {
 }
 
 /* Keep the seasonal auth composition above the shared layout defaults. */
-section.auth-layout.auth-layout--halloween {
+section.auth-layout.auth-layout--navidad {
   grid-template-columns: minmax(360px, 0.9fr) minmax(480px, 1.1fr);
   gap: 0;
   align-items: stretch;
@@ -5441,7 +5441,7 @@ section.auth-layout.auth-layout--halloween {
 }
 
 @media (max-width: 800px) {
-  section.auth-layout.auth-layout--halloween {
+  section.auth-layout.auth-layout--navidad {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
     min-height: 0;
@@ -6858,7 +6858,7 @@ section.auth-layout.auth-layout--halloween {
   .profile-accessibility__option .button { grid-column: 1 / -1; width: 100%; }
 }
 
-/* Independent Halloween legal documents. */
+/* Independent Navidad legal documents. */
 .legal-page { display: grid; gap: 16px; --legal-accent: #ff8a2a; }
 .legal-page--privacy { --legal-accent: #b987ed; }
 .legal-page--refunds { --legal-accent: #55d99a; }
@@ -7141,8 +7141,8 @@ section.auth-layout.auth-layout--halloween {
 
 @media print {
   body:has(.legal-page) { color: #111 !important; background: #fff !important; }
-  body:has(.legal-page) .halloween-mobile-scene,
-  body:has(.legal-page) .halloween-desktop-host,
+  body:has(.legal-page) .navidad-mobile-scene,
+  body:has(.legal-page) .navidad-desktop-host,
   body:has(.legal-page) .magic-dock,
   body:has(.legal-page) .mobile-dock,
   body:has(.legal-page) .market-header,
@@ -7193,3 +7193,33 @@ section.auth-layout.auth-layout--halloween {
   .legal-signature img { max-height: 28mm !important; filter: none !important; mix-blend-mode: normal !important; }
   @page { size: A4; margin: 12mm; }
 }
+
+/* Gray C Shop: seasonal presentation only */
+@media(min-width:801px){
+:root[data-theme=day],:root[data-theme=dark]{--bg:#0b1713;--bg-soft:#12241b;--accent:#e9bf75}
+.marketplace{background:radial-gradient(ellipse at top left,#234333 0,transparent 46%),radial-gradient(ellipse at right,#452429 0,transparent 42%),#0b1713}
+.market-header{background:linear-gradient(110deg,#122c23 0%,#26372a 58%,#492830 100%)}
+.market-header:after{background:#612d38;color:#fff4e4;border-color:#d6aa63;box-shadow:0 4px 18px #120b0c50}
+.navidad-desktop-host{right:0;bottom:12px;width:min(24vw,350px);opacity:.8;animation:none}
+}
+.navidad-mobile-banner{background:linear-gradient(100deg,#1c4535,#64313c);border-color:#ba9861;color:#fff7ea}
+.navidad-mobile-banner strong,.navidad-mobile-banner small,.navidad-mobile-banner>span{color:#fff5e4}
+.navidad-mobile-scene img{animation:none;opacity:.7}
+section.auth-layout.auth-layout--navidad,.auth-layout--navidad .auth-copy{background:linear-gradient(145deg,#12362a,#43232c)}
+.auth-layout--navidad .auth-copy:before,.auth-layout--navidad .auth-copy:after{background:radial-gradient(circle,#d6ae6845,transparent 65%)}
+.auth-layout--navidad .auth-season-badge{color:#fff0d1;background:#315044;border-color:#d8b372}
+@media(prefers-reduced-motion:reduce){.navidad-mobile-scene img,.navidad-desktop-host{animation:none!important}}
+
+:root[data-theme=day], :root[data-theme=dark] {
+  --bg:#0b1914; --bg-soft:#13291f; --panel:#163027; --panel-strong:#1c392f;
+  --text:#fff6e7; --muted:#dcdace; --line:#d6aa6354;
+  --primary:#a83f50; --primary-strong:#852e40; --accent:#edc985; --accent-soft:#29493a;
+  --page-wash:#0b1814b3; --page-glow-left:#367b5344; --page-glow-right:#a13d4b28;
+  --feature-wash-start:#234238; --feature-wash-end:#152d26; --overlay-bg:#0c1915d1;
+}
+body {background:radial-gradient(ellipse at 12% 0%, #244232,transparent 46%),#0b1914}
+.market-header{background:linear-gradient(110deg,#122c23,#3e2930);border-color:#d6aa6366}
+.auth-layout--navidad .login-submit, .auth-layout--navidad .auth-register-actions .button{
+  background:linear-gradient(100deg,#913e4b,#a34759);color:#fff8ec
+}
+@media(max-width:800px){.navidad-mobile-scene{max-width:90px;pointer-events:none}}

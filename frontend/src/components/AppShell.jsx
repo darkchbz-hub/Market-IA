@@ -406,12 +406,12 @@ export function AppShell() {
     return (
       <div className="marketplace">
         {location.pathname === "/" && (
-          <div className="halloween-mobile-scene" aria-hidden="true">
-            <img src="/assets/halloween-ghost-bats.png" alt="" />
+          <div className="navidad-mobile-scene" aria-hidden="true">
+            <img src="/assets/navidad-pinos.svg" alt="" />
           </div>
         )}
-        <div className="halloween-desktop-host" aria-hidden="true">
-          <img src="/assets/halloween-desktop-host.png" alt="" />
+        <div className="navidad-desktop-host" aria-hidden="true">
+          <img src="/assets/navidad-pinos.svg" alt="" />
         </div>
         <main className="market-content">
           <Outlet />
@@ -427,12 +427,12 @@ export function AppShell() {
   return (
     <div className="marketplace">
       {location.pathname === "/" && (
-        <div className="halloween-mobile-scene" aria-hidden="true">
-          <img src="/assets/halloween-ghost-bats.png" alt="" />
+        <div className="navidad-mobile-scene" aria-hidden="true">
+          <img src="/assets/navidad-pinos.svg" alt="" />
         </div>
       )}
-      <div className="halloween-desktop-host" aria-hidden="true">
-        <img src="/assets/halloween-desktop-host.png" alt="" />
+      <div className="navidad-desktop-host" aria-hidden="true">
+        <img src="/assets/navidad-pinos.svg" alt="" />
       </div>
       <header className={`market-header${usesCatalogScrollHeader ? " is-scroll-aware" : " is-static"}${headerHidden ? " is-hidden" : ""}`}>
         <div className="market-header__top">
