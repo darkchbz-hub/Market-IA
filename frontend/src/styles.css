@@ -7377,6 +7377,10 @@ body {background:radial-gradient(ellipse at 12% 0%, #244232,transparent 46%),#0b
   margin-inline: auto;
 }
 .product-detail-shell--focused .product-gallery { min-width: 0; gap: 10px; }
+@media (min-width: 701px) {
+  .product-detail-shell.product-detail-shell--focused { align-items: stretch; }
+  .product-detail-shell--focused .product-gallery:has(.product-gallery__thumbs) { grid-template-rows: 1fr auto; }
+}
 .product-detail-shell--focused .product-gallery__main {
   min-height: clamp(300px, 40vw, 480px);
   background: var(--panel-strong);
