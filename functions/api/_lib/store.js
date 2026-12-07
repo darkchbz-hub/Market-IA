@@ -1483,7 +1483,10 @@ export async function recordProductView(db, userId, productId) {
 }
 
 export async function listProducts(db, filters = {}) {
-  const clauses = ["catalog_visible = 1"];
+  const clauses = [
+    "catalog_visible = 1",
+    "NOT EXISTS (SELECT 1 FROM json_each(CASE WHEN json_valid(variantes) THEN variantes ELSE '[]' END) AS family WHERE CASE WHEN family.type = 'object' THEN json_extract(family.value, '$.tipo') = 'familia' AND json_extract(family.value, '$.principal') = 0 ELSE 0 END)"
+  ];
   const bindings = [];
   const minPrice = Number(filters.minPrice);
   const maxPrice = Number(filters.maxPrice);

@@ -54,7 +54,8 @@ export function ProductPage() {
         if (!active) return;
         setProduct(payload.product || null);
         setComments(payload.comments || []);
-        setRelatedProducts(payload.relatedProducts || []);
+        const family = safeList(payload.product?.variantes?.find(v => v?.tipo === "familia")?.modelos);
+        setRelatedProducts(safeList(payload.relatedProducts).filter(item => !family.some(model => model?.slug === item.slug)));
         setSelectedImage(0);
         setQuantity(1);
         setSelectedColor(null);
@@ -105,6 +106,9 @@ export function ProductPage() {
   const supplyOptions = safeList(product?.variantes?.find(v => v?.tipo === "abasto")?.opciones);
   const supply = supplyOptions.find(v => v.id === supplyId) || supplyOptions[0];
   const variant = { ...(selectedColor ? {color:selectedColor} : {}), ...(supply ? {abasto:{id:supply.id}} : {}) };
+  const familyModels = safeList(product?.variantes?.find(v => v?.tipo === "familia")?.modelos)
+    .filter(model => typeof model?.nombre === "string" && typeof model?.slug === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(model.slug));
+  const hasModelSelector = familyModels.length > 1 && familyModels.some(model => model.slug === product?.slug);
   const reviewAverage = useMemo(() => {
     const ratedComments = comments.map((comment) => clampRating(comment.rating)).filter((rating) => rating > 0);
 
@@ -262,9 +266,19 @@ export function ProductPage() {
             </div>
           )}
           <div className="product-buy-fields">
+          {hasModelSelector && (
+            <label className="quantity-picker">Modelo
+              <select value={product.slug} disabled={busy} onChange={event => {
+                const model = familyModels.find(item => item.slug === event.target.value);
+                if (model && model.slug !== product.slug) navigate("/producto/" + encodeURIComponent(model.slug));
+              }}>
+                {familyModels.map(model => <option key={model.slug} value={model.slug}>{model.nombre}</option>)}
+              </select>
+            </label>
+          )}
           <div className="product-detail-price">
             {!supply && product.precioOriginal > product.precio && <small>{formatMoney(product.precioOriginal)}</small>}
-            <strong>{formatMoney(supply ? supply.totalCents / 100 : product.precio)}</strong>
+            <strong aria-live="polite">{formatMoney(supply ? supply.totalCents / 100 : product.precio)}</strong>
             {!supply && product.descuento > 0 && <span>{product.descuento}% off</span>}
           </div>
           <div className="purchase-panel__info">
