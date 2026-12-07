@@ -7462,3 +7462,101 @@ body {background:radial-gradient(ellipse at 12% 0%, #244232,transparent 46%),#0b
 @media (max-width: 330px) {
   .product-related__grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Inventory cards: keep the existing glass surface and separate content from actions. */
+.mini-item--product.admin-product-card {
+  --inventory-action-text: #e8f3ff;
+  --inventory-action-border: #7098ce;
+  --inventory-action-bg: rgb(91 147 229 / 14%);
+  --inventory-action-hover: rgb(103 161 245 / 25%);
+  display: grid;
+  grid-template-columns: clamp(54px, 13vw, 74px) minmax(0, 1fr);
+  align-items: start;
+  gap: 10px 13px;
+}
+
+:root[data-theme="day"] .admin-product-card {
+  --inventory-action-text: #12365d;
+  --inventory-action-border: #547bae;
+  --inventory-action-bg: rgb(255 255 255 / 38%);
+  --inventory-action-hover: rgb(235 245 255 / 88%);
+}
+
+.admin-product-card .admin-product-card__image {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.admin-product-card__placeholder {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--muted);
+  font-size: .72rem;
+  text-align: center;
+}
+
+.admin-product-card__info {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.admin-product-card__name {
+  line-height: 1.28;
+  text-wrap: pretty;
+}
+
+.admin-product-card__meta,
+.admin-product-card__stock {
+  font-size: .81rem;
+  line-height: 1.4;
+}
+
+.admin-product-card__price {
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-product-card__stock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+
+.admin-product-card .admin-product-card__visibility {
+  font-weight: 700;
+}
+
+.admin-product-card__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+}
+
+.admin-product-card__actions .button.button--ghost {
+  min-height: 44px;
+  padding: 8px 14px;
+  color: var(--inventory-action-text);
+  border-color: var(--inventory-action-border);
+  background: var(--inventory-action-bg);
+}
+
+.admin-product-card__actions .button.button--ghost:hover {
+  color: var(--inventory-action-text);
+  border-color: var(--inventory-action-text);
+  background: var(--inventory-action-hover);
+}
+
+.admin-product-card__actions .button.button--ghost:focus-visible {
+  outline: 2px solid var(--inventory-action-text);
+  outline-offset: 2px;
+}

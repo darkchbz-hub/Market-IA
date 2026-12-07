@@ -4,6 +4,8 @@ import { apiFetch } from "../lib/api.js";
 import { formatMexicoDateTime, parseStoreDate } from "../lib/date.js";
 import { useAuth } from "../context/AuthContext.jsx";
 
+const adminPrice = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" });
+
 const initialProduct = {
   id: null,
   nombre: "",
@@ -1258,19 +1260,30 @@ export function AdminPage() {
             </div>
             <div className="list-stack">
               {products.map((product) => (
-                <article key={product.id} className="mini-item mini-item--product">
-                  <img src={product.imagenes?.[0]} alt={product.nombre} />
-                  <div>
-                    <strong>{product.nombre}</strong>
-                    <span>{product.categoria} · {product.marca || "Sin marca"}</span>
-                    <small>{product.catalogVisible === false ? "Oculto | " : ""}${product.precio.toFixed(2)} · stock {product.stock} · vendidos {product.vendidos || 0}</small>
+                <article key={product.id} className="mini-item mini-item--product admin-product-card">
+                  {product.imagenes?.[0] ? (
+                    <img className="admin-product-card__image" src={product.imagenes[0]} alt={product.nombre} />
+                  ) : (
+                    <div className="admin-product-card__image admin-product-card__placeholder">Sin foto</div>
+                  )}
+                  <div className="admin-product-card__info">
+                    <strong className="admin-product-card__name">{product.nombre}</strong>
+                    <span className="admin-product-card__meta">{product.categoria} · {product.marca || "Sin marca"}</span>
+                    <strong className="admin-product-card__price">{adminPrice.format(product.precio)}</strong>
+                    <small className="admin-product-card__stock">
+                      <span>En stock: {product.stock}</span>
+                      <span>Vendidos: {product.vendidos || 0}</span>
+                      {product.catalogVisible === false && <span className="admin-product-card__visibility">Oculto</span>}
+                    </small>
                   </div>
-                  <button type="button" className="button button--ghost" onClick={() => fillProductForm(product)}>
-                    Editar
-                  </button>
-                  <button type="button" className="button button--ghost" onClick={() => deleteProductItem(product.id)}>
-                    Eliminar
-                  </button>
+                  <div className="admin-product-card__actions">
+                    <button type="button" className="button button--ghost" onClick={() => fillProductForm(product)}>
+                      Editar
+                    </button>
+                    <button type="button" className="button button--ghost" onClick={() => deleteProductItem(product.id)}>
+                      Eliminar
+                    </button>
+                  </div>
                 </article>
               ))}
             </div>
