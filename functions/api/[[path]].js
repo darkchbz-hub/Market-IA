@@ -1765,7 +1765,7 @@ export async function onRequest(context) {
     if (first === "admin" && second === "products" && third && request.method === "GET") {
       const user = await authenticate(request, env, db);
       requireAdmin(user);
-      const product = await getProductById(db, third);
+      const product = await getProductById(db, third, { includeHidden: true });
 
       if (!product) {
         throw httpError(404, "El producto no existe.");

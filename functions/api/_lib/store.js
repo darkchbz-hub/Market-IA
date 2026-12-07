@@ -630,6 +630,7 @@ const schemaStatements = [
       envio_gratis INTEGER NOT NULL DEFAULT 0,
       mostrar_envio_gratis INTEGER NOT NULL DEFAULT 0,
       precio_descuento REAL NOT NULL DEFAULT 0,
+      catalog_visible INTEGER NOT NULL DEFAULT 1,
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     )
   `,
@@ -946,6 +947,7 @@ export function serializeProduct(row) {
     oferta: descuentoActivo,
     descuento: descuentoActivo && precioBase > 0 ? Math.round(((precioBase - precioDescuento) / precioBase) * 100) : 0,
     stock: Number(row.stock),
+    catalogVisible: Number(row.catalog_visible ?? 1) === 1,
     vendidos: Number(row.vendidos || 0),
     categoria: row.categoria,
     tags: parseJson(row.tags, []),
@@ -1205,6 +1207,7 @@ export async function ensureDatabase(env) {
       await ensureColumn(env.DB, "products", "mostrar_envio_gratis", "INTEGER NOT NULL DEFAULT 0");
       await ensureColumn(env.DB, "products", "precio_descuento", "REAL NOT NULL DEFAULT 0");
       await ensureColumn(env.DB, "products", "vendidos", "INTEGER NOT NULL DEFAULT 0");
+      await ensureColumn(env.DB, "products", "catalog_visible", "INTEGER NOT NULL DEFAULT 1");
       await ensureColumn(env.DB, "order_items", "estado", "TEXT NOT NULL DEFAULT 'pendiente'");
       await ensureColumn(env.DB, "order_items", "updated_at", "TEXT NOT NULL DEFAULT ''");
       await ensureColumn(env.DB, "order_items", "folio", "TEXT NOT NULL DEFAULT ''");
@@ -1480,7 +1483,7 @@ export async function recordProductView(db, userId, productId) {
 }
 
 export async function listProducts(db, filters = {}) {
-  const clauses = [];
+  const clauses = ["catalog_visible = 1"];
   const bindings = [];
   const minPrice = Number(filters.minPrice);
   const maxPrice = Number(filters.maxPrice);
@@ -1573,7 +1576,7 @@ export async function listAdminProducts(db) {
   return (result.results || []).map(serializeProduct);
 }
 
-export async function getProductById(db, productId) {
+export async function getProductById(db, productId, { includeHidden = false } = {}) {
   const row = await db
     .prepare(
       `
@@ -1583,11 +1586,11 @@ export async function getProductById(db, productId) {
         COUNT(pc.id) AS rating_total
       FROM products p
       LEFT JOIN product_comments pc ON pc.product_id = p.id
-      WHERE p.id = ? OR p.slug = ?
+      WHERE (p.id = ? OR p.slug = ?) AND (? = 1 OR p.catalog_visible = 1)
       GROUP BY p.id
     `
     )
-    .bind(productId, String(productId || "").trim())
+    .bind(productId, String(productId || "").trim(), includeHidden ? 1 : 0)
     .first();
   return row ? serializeProduct(row) : null;
 }
@@ -1762,7 +1765,7 @@ export async function generateCatalogProducts(db, options = {}) {
 }
 
 export async function updateProduct(db, productId, input) {
-  const existing = await getProductById(db, productId);
+  const existing = await getProductById(db, productId, { includeHidden: true });
 
   if (!existing) {
     throw new Error("El producto no existe.");
@@ -1870,7 +1873,7 @@ export async function updateProduct(db, productId, input) {
     .prepare(
       `
       UPDATE products
-      SET slug = ?, nombre = ?, descripcion = ?, descripcion_corta = ?, marca = ?, precio = ?, stock = ?, vendidos = ?, categoria = ?, tags = ?, imagenes = ?, caracteristicas = ?, variantes = ?, disponibilidad = ?, info_envio = ?, fecha_estimada = ?, garantia = ?, devolucion = ?, vendedor_oficial = ?, mostrar_sello_oficial = ?, envio_gratis = ?, mostrar_envio_gratis = ?, precio_descuento = ?
+      SET slug = ?, nombre = ?, descripcion = ?, descripcion_corta = ?, marca = ?, precio = ?, stock = ?, vendidos = ?, categoria = ?, tags = ?, imagenes = ?, caracteristicas = ?, variantes = ?, disponibilidad = ?, info_envio = ?, fecha_estimada = ?, garantia = ?, devolucion = ?, vendedor_oficial = ?, mostrar_sello_oficial = ?, envio_gratis = ?, mostrar_envio_gratis = ?, precio_descuento = ?, catalog_visible = COALESCE(?, catalog_visible)
       WHERE id = ?
     `
     )
@@ -1898,11 +1901,12 @@ export async function updateProduct(db, productId, input) {
       envioGratis ? 1 : 0,
       mostrarEnvioGratis ? 1 : 0,
       precioDescuento > 0 && precioDescuento < precio ? precioDescuento : 0,
+      typeof input.catalogVisible === "boolean" ? Number(input.catalogVisible) : null,
       productId
     )
     .run();
 
-  return getProductById(db, productId);
+  return getProductById(db, productId, { includeHidden: true });
 }
 
 export async function deleteProduct(db, productId) {
@@ -1995,7 +1999,7 @@ export async function getCartState(db, userId) {
         p.imagenes
       FROM cart_items c
       INNER JOIN products p ON p.id = c.product_id
-      WHERE c.user_id = ?
+      WHERE c.user_id = ? AND p.catalog_visible = 1
       ORDER BY c.updated_at DESC, c.id DESC
     `
     )

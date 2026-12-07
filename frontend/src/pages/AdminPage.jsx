@@ -24,6 +24,7 @@ const initialProduct = {
   infoEnvio: "",
   fechaEstimada: "",
   disponibilidad: "Disponible",
+  catalogVisible: true,
   vendedorOficial: "",
   mostrarSelloOficial: false,
   envioGratis: false,
@@ -291,6 +292,7 @@ export function AdminPage() {
       infoEnvio: product.infoEnvio || "",
       fechaEstimada: product.fechaEstimada || "",
       disponibilidad: product.disponibilidad || "Disponible",
+      catalogVisible: product.catalogVisible !== false,
       vendedorOficial: product.vendedorOficial || "",
       mostrarSelloOficial: Boolean(product.mostrarSelloOficial),
       envioGratis: Boolean(product.envioGratis),
@@ -1159,6 +1161,12 @@ export function AdminPage() {
                 Mostrar sello oficial con palomita verde
               </label>
             </div>
+            {productForm.id && (
+              <label className="checkbox-chip">
+                <input type="checkbox" checked={productForm.catalogVisible} onChange={(event) => setProductForm((current) => ({ ...current, catalogVisible: event.target.checked }))} />
+                Mostrar en el catalogo
+              </label>
+            )}
             <button type="submit" className="button button--primary">
               {productForm.id ? "Guardar cambios" : "Crear producto"}
             </button>
@@ -1255,7 +1263,7 @@ export function AdminPage() {
                   <div>
                     <strong>{product.nombre}</strong>
                     <span>{product.categoria} · {product.marca || "Sin marca"}</span>
-                    <small>${product.precio.toFixed(2)} · stock {product.stock} · vendidos {product.vendidos || 0}</small>
+                    <small>{product.catalogVisible === false ? "Oculto | " : ""}${product.precio.toFixed(2)} · stock {product.stock} · vendidos {product.vendidos || 0}</small>
                   </div>
                   <button type="button" className="button button--ghost" onClick={() => fillProductForm(product)}>
                     Editar
