@@ -1,7 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import { ProductCard } from "../components/ProductCard.jsx";
-import { ProductCarousel } from "../components/ProductCarousel.jsx";
 import { RatingStars, clampRating } from "../components/RatingStars.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
@@ -159,38 +157,6 @@ export function ProductPage() {
     setMessage("");
     try {
       await addToCart(product.id, quantity, variant);
-      navigate("/checkout");
-    } catch (cartError) {
-      setMessage(cartError.message || "No se pudo iniciar la compra.");
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const addRelatedToCart = async (item) => {
-    if (!isAuthenticated) {
-      navigate("/login", { state: { from: location } });
-      return;
-    }
-    setBusy(true);
-    try {
-      await addToCart(item.id, 1);
-      setMessage(`${item.nombre} se agrego al carrito.`);
-    } catch (cartError) {
-      setMessage(cartError.message || "No se pudo agregar al carrito.");
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const buyRelatedNow = async (item) => {
-    if (!isAuthenticated) {
-      navigate("/login", { state: { from: location } });
-      return;
-    }
-    setBusy(true);
-    try {
-      await addToCart(item.id, 1);
       navigate("/checkout");
     } catch (cartError) {
       setMessage(cartError.message || "No se pudo iniciar la compra.");
@@ -502,24 +468,34 @@ export function ProductPage() {
       </section>
 
       {relatedProducts.length > 0 && (
-        <section className="section-card">
-          <div className="section-heading section-heading--compact">
-            <div>
-              <p className="section-label">Tambien podria gustarte</p>
-              <h2>Productos relacionados</h2>
-            </div>
+        <section className="section-card product-related" aria-labelledby="product-related-title">
+          <div className="product-related__heading">
+            <h2 id="product-related-title">También podría gustarte</h2>
+            <Link to="/catalogo" className="product-related__catalog">Ver catálogo <span aria-hidden="true">→</span></Link>
           </div>
-          <ProductCarousel label="Productos relacionados">
-            {relatedProducts.map((item) => (
-              <ProductCard
-                key={item.id}
-                product={item}
-                busy={busy}
-                onAddToCart={addRelatedToCart}
-                onBuyNow={buyRelatedNow}
-              />
-            ))}
-          </ProductCarousel>
+          <ul className="product-related__grid">
+            {relatedProducts.slice(0, 4).map((item) => {
+              const image = item.imagenes?.[0];
+              const price = Number(item.precio);
+              return (
+                <li key={item.id}>
+                  <Link to={`/producto/${item.slug || item.id}`} className="product-related__card">
+                    <div className="product-related__media">
+                      <span aria-hidden="true">Sin foto</span>
+                      {image && <img src={image} alt="" loading="lazy" decoding="async" onError={(event) => { event.currentTarget.hidden = true; }} />}
+                    </div>
+                    <div className="product-related__body">
+                      <h3>{item.nombre}</h3>
+                      <div className="product-related__bottom">
+                        <strong>{Number.isFinite(price) && price > 0 ? formatMoney(price) : "Ver precio"}</strong>
+                        <span aria-hidden="true">→</span>
+                      </div>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </section>
       )}
     </div>
