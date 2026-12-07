@@ -106,7 +106,8 @@ export function ProductPage() {
   const supplyOptions = safeList(product?.variantes?.find(v => v?.tipo === "abasto")?.opciones);
   const supply = supplyOptions.find(v => v.id === supplyId) || supplyOptions[0];
   const variant = { ...(selectedColor ? {color:selectedColor} : {}), ...(supply ? {abasto:{id:supply.id}} : {}) };
-  const familyModels = safeList(product?.variantes?.find(v => v?.tipo === "familia")?.modelos)
+  const family = product?.variantes?.find(v => v?.tipo === "familia");
+  const familyModels = safeList(family?.modelos)
     .filter(model => typeof model?.nombre === "string" && typeof model?.slug === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(model.slug));
   const hasModelSelector = familyModels.length > 1 && familyModels.some(model => model.slug === product?.slug);
   const reviewAverage = useMemo(() => {
@@ -267,7 +268,7 @@ export function ProductPage() {
           )}
           <div className="product-buy-fields">
           {hasModelSelector && (
-            <label className="quantity-picker">Modelo
+            <label className="quantity-picker">{family.atributo === "pulgadas" ? "Tamaño" : "Modelo"}
               <select value={product.slug} disabled={busy} onChange={event => {
                 const model = familyModels.find(item => item.slug === event.target.value);
                 if (model && model.slug !== product.slug) navigate("/producto/" + encodeURIComponent(model.slug));

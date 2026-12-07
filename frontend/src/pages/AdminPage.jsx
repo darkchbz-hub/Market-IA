@@ -203,6 +203,7 @@ export function AdminPage() {
   const [selectedOrderId, setSelectedOrderId] = useState("");
   const [trackingDraft, setTrackingDraft] = useState("[]");
   const [productForm, setProductForm] = useState(initialProduct);
+  const [familyDraft, setFamilyDraft] = useState("");
   const [bannerForm, setBannerForm] = useState(initialBanner);
   const [videoForm, setVideoForm] = useState(initialVideo);
   const [musicForm, setMusicForm] = useState(initialMusic);
@@ -271,9 +272,14 @@ export function AdminPage() {
     [summary]
   );
 
-  const resetProductForm = () => setProductForm(initialProduct);
+  const resetProductForm = () => {
+    setFamilyDraft("");
+    setProductForm(initialProduct);
+  };
 
   const fillProductForm = (product) => {
+    const family = (product.variantes || []).find(item => item?.tipo === "familia");
+    setFamilyDraft(family ? JSON.stringify(family, null, 2) : "");
     setProductForm({
       id: product.id,
       nombre: product.nombre || "",
@@ -335,6 +341,22 @@ export function AdminPage() {
   const saveProduct = async (event) => {
     event.preventDefault();
     try {
+      let family = null;
+      if (familyDraft.trim()) {
+        try { family = JSON.parse(familyDraft); } catch { throw new Error("La familia de tamaños no tiene un JSON válido."); }
+        const models = family?.modelos;
+        if (family?.tipo !== "familia" || family?.atributo !== "pulgadas" || typeof family.principal !== "boolean"
+            || !Array.isArray(models) || models.length < 2 || models.length > 20
+            || models.some(model => typeof model?.nombre !== "string" || !/^[0-9]{2,3}″$/.test(model.nombre)
+              || typeof model?.slug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(model.slug))
+            || !models.some(model => model.slug === productForm.slug)
+            || new Set(models.map(model => model.slug)).size !== models.length
+            || new Set(models.map(model => model.nombre)).size !== models.length) {
+          throw new Error("La familia debe incluir esta ficha y al menos dos tamaños distintos.");
+        }
+        family = { tipo: "familia", atributo: "pulgadas", principal: family.principal,
+          modelos: models.map(({nombre, slug}) => ({nombre, slug})) };
+      }
       const payload = {
         ...productForm,
         precio: Number(productForm.precio || 0),
@@ -343,7 +365,7 @@ export function AdminPage() {
         vendidos: Number(productForm.vendidos || 0),
         tags: productForm.tags,
         caracteristicas: productForm.caracteristicas,
-        variantes: productForm.variantes
+        variantes: [...productForm.variantes.filter(item => item?.tipo !== "familia"), ...(family ? [family] : [])]
       };
       const path = productForm.id ? `/admin/products/${productForm.id}` : "/admin/products";
       const method = productForm.id ? "PUT" : "POST";
@@ -949,6 +971,15 @@ export function AdminPage() {
                 </button>
               )}
             </div>
+            {productForm.id && (
+              <details>
+                <summary>Familia de tamaños</summary>
+                <label>
+                  Familia de tamaños (JSON)
+                  <textarea rows="5" value={familyDraft} onChange={event => setFamilyDraft(event.target.value)} />
+                </label>
+              </details>
+            )}
             <div className="form-grid form-grid--wide">
               <label>
                 Nombre
