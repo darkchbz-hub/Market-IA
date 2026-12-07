@@ -713,3 +713,45 @@ body:has(.marketplace) {
   color:#143279;
   border-color:#426ec8;
 }
+
+/* Refined seller seal; eligibility is still decided by the product record. */
+#root .marketplace .official-seller-badge {
+  --seller-seal-bg: linear-gradient(145deg, #fcfdff, #e7efff);
+  --seller-seal-line: #adbfed;
+  --seller-seal-ink: #1c356a;
+  --seller-seal-icon-bg: linear-gradient(150deg, #ffffff, #d8e5ff);
+  --seller-seal-shadow: rgba(30, 64, 135, .13);
+  display: inline-flex;
+  gap: 7px;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 3px 12px 3px 4px;
+  border: 1px solid var(--seller-seal-line);
+  border-radius: 999px;
+  background: var(--seller-seal-bg);
+  color: var(--seller-seal-ink);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 2px 8px var(--seller-seal-shadow);
+  font-size: .77rem;
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+:root[data-theme="dark"] #root .marketplace .official-seller-badge {
+  --seller-seal-bg: linear-gradient(145deg, #243c64, #142443);
+  --seller-seal-line: #5776ad;
+  --seller-seal-ink: #edf3ff;
+  --seller-seal-icon-bg: linear-gradient(150deg, #e4eeff, #9fb7ed);
+  --seller-seal-shadow: rgba(5, 13, 32, .36);
+}
+#root .marketplace .official-seller-badge__icon {
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  box-sizing: border-box;
+  padding: 2px;
+  border: 1px solid var(--seller-seal-line);
+  border-radius: 50%;
+  background: var(--seller-seal-icon-bg);
+  object-fit: contain;
+  box-shadow: none;
+}
