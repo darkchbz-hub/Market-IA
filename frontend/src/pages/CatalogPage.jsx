@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { ProductCard } from "../components/ProductCard.jsx";
 import { ProductCarousel } from "../components/ProductCarousel.jsx";
+import { MobileCatalog, MobileTiles } from "../components/MobileStore.jsx";
 import { useCart } from "../context/CartContext.jsx";
 import { apiFetch } from "../lib/api.js";
 
@@ -254,6 +255,7 @@ export function CatalogPage() {
       </aside>
 
       <section className="section-card section-card--spotlight">
+        <MobileCatalog activeCategory={activeCategory} activeSearch={activeSearch} activeCategoryName={activeCategoryName} categories={categories} onCategoryChange={updateCategory} total={pagination.total} />
         <div className="section-heading">
           <div>
             <p className="section-label">{activeSearch ? "Busqueda inteligente" : "Catalogo renovado"}</p>
@@ -319,19 +321,7 @@ export function CatalogPage() {
                 <span>Desplaza hacia abajo para cargar 10 productos más</span>
               </div>
             )}
-            <div className="catalog-mobile-products">
-              <ProductCarousel label="Productos del catalogo">
-                {products.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    busy={busyProductId === product.id}
-                    onAddToCart={addProductToCart}
-                    onBuyNow={buyProductNow}
-                  />
-                ))}
-              </ProductCarousel>
-            </div>
+            <div className="catalog-mobile-products"><MobileTiles products={products} /></div>
           </>
         ) : (
           <div className="empty-state empty-state--premium">

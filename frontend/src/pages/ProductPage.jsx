@@ -206,7 +206,7 @@ export function ProductPage() {
 
   return (
     <div className="page-stack">
-      <section className="product-detail-shell product-detail-shell--focused">
+      <section className={`product-detail-shell product-detail-shell--focused${safeList(product.imagenes).length ? "" : " gcs-mobile-no-photo"}`}>
         <article className="product-gallery">
           <div className="product-gallery__main">
             <img src={images[selectedImage] || FALLBACK_IMAGE} alt={product.nombre} />

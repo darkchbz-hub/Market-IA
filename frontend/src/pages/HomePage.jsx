@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { apiFetch } from "../lib/api.js";
 import { formatMexicoDate } from "../lib/date.js";
+import { MobileHome } from "../components/MobileStore.jsx";
 
 const fallbackHome = {
   settings: {},
@@ -219,7 +220,8 @@ export function HomePage() {
   }
 
   return (
-    <div className="page-stack">
+    <div className="page-stack gcs-home-switch">
+      <MobileHome products={dailyOfferProducts} categories={home.categories || []} />
       <div className="app-download-strip">
         <span>Descarga nuestra app</span>
         <a className="app-download-strip__link" href="https://graycshop-app-download.pages.dev/GrayCShop.apk" target="_blank" rel="noreferrer">

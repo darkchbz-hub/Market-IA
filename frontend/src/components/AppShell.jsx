@@ -5,6 +5,7 @@ import { useAuth } from "../context/AuthContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
 import { formatMexicoDateTime } from "../lib/date.js";
 import { SUPPORT_WHATSAPP_NUMBER } from "../lib/shipping.js";
+import { MobileChrome } from "./MobileStore.jsx";
 
 const THEME_STORAGE_KEY = "gc_theme";
 const LIGHT_THEME = "day";
@@ -455,6 +456,11 @@ export function AppShell() {
       <div className="navidad-desktop-host" aria-hidden="true">
         <img src="/assets/navidad-pinos.svg" alt="" />
       </div>
+      <MobileChrome icon={AppIcon} name={siteData.general?.siteName} logo={siteData.general?.logoUrl}
+        search={search} setSearch={setSearch} searchFocused={searchFocused} setSearchFocused={setSearchFocused}
+        searchSuggestions={searchSuggestions} searchSuggesting={searchSuggesting} onSearch={handleSearchSubmit}
+        panteraVisit={panteraVisit} itemCount={itemCount} user={isAuthenticated ? user : null} isAdmin={isAdmin}
+        isDarkTheme={isDarkTheme} toggleTheme={toggleTheme} supportHref={supportHref} supportIsExternal={supportIsExternal} logout={logout} />
       <header className={`market-header${usesCatalogScrollHeader ? " is-scroll-aware" : " is-static"}${headerHidden ? " is-hidden" : ""}`}>
         <div className="market-header__top">
           <Link to="/" className="brand">
