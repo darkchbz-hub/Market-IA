@@ -41,6 +41,29 @@ function AppIcon({ name, className = "" }) {
   );
 }
 
+const PHONE_FOOTER_QUERY = "(max-width: 700px)";
+
+function useCompactFooter() {
+  const [compact, setCompact] = useState(() =>
+    typeof window !== "undefined" && Boolean(window.matchMedia?.(PHONE_FOOTER_QUERY)?.matches)
+  );
+
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    const viewport = window.matchMedia(PHONE_FOOTER_QUERY);
+    const sync = () => setCompact(viewport.matches);
+    sync();
+    if (viewport.addEventListener) {
+      viewport.addEventListener("change", sync);
+      return () => viewport.removeEventListener("change", sync);
+    }
+    viewport.addListener(sync);
+    return () => viewport.removeListener(sync);
+  }, []);
+
+  return compact;
+}
+
 function normalizeTheme(value) {
   if (value === DARK_THEME || value === "neo") {
     return DARK_THEME;
@@ -133,6 +156,7 @@ function BrandTagline({ value }) {
 }
 
 export function AppShell() {
+  const compactFooter = useCompactFooter();
   const navigate = useNavigate();
   const location = useLocation();
   const { user, loading, isAuthenticated, isAdmin, logout } = useAuth();
@@ -721,17 +745,17 @@ export function AppShell() {
             <p>Productos digitales, tecnología, hogar y suscripciones IA en un solo lugar.</p>
           </div>
 
-          <details className="market-footer__column" open>
+          <details className="market-footer__column" open={!compactFooter}>
             <summary>Tienda</summary>
             <div><Link to="/"><AppIcon name="home" />Inicio</Link><Link to="/catalogo"><AppIcon name="catalog" />Catálogo</Link><Link to="/sobre-nosotros"><AppIcon name="about" />Sobre nosotros</Link></div>
           </details>
 
-          <details className="market-footer__column market-footer__column--help" open>
+          <details className="market-footer__column market-footer__column--help" open={!compactFooter}>
             <summary>Ayuda</summary>
             <div><Link to="/chat"><AppIcon name="support" />Centro de soporte</Link><a className="is-highlighted" href={footerWhatsappHref} target="_blank" rel="noreferrer"><AppIcon name="support" />WhatsApp</a><a href={`mailto:${supportEmail}`}><AppIcon name="support" />Correo de soporte</a></div>
           </details>
 
-          <details className="market-footer__column" open>
+          <details className="market-footer__column" open={!compactFooter}>
             <summary>Legal</summary>
             <div><Link to="/terminos"><AppIcon name="about" />Términos y condiciones</Link><Link to="/privacidad"><AppIcon name="about" />Política de privacidad</Link><Link to="/reembolsos"><AppIcon name="about" />Cambios y reembolsos</Link></div>
           </details>

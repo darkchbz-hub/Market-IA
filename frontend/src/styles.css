@@ -7750,3 +7750,44 @@ body {background:radial-gradient(ellipse at 12% 0%, #244232,transparent 46%),#0b
   .gcs-mobile-tile__caption{padding-inline:6px}
 }
 @media (prefers-reduced-motion:reduce){.gcs-mobile-pantera{animation:none;display:none}}
+
+/* Keep the existing desktop footer; use compact native disclosures on phones. */
+@media (max-width: 700px) {
+  body .market-footer {
+    padding: 12px 10px calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .market-footer__grid { gap: 0; }
+  .market-footer__brand { padding: 0 4px 8px; }
+  .market-footer__brand-lockup { min-height: 44px; gap: 8px; }
+  .market-footer__brand-lockup img { width: 30px; height: 30px; flex-basis: 30px; border-radius: 8px; }
+  .market-footer .market-footer__brand > p,
+  .market-footer__brand-lockup small { display: none; }
+
+  .market-footer__column { border-bottom: 1px solid var(--line); }
+  .market-footer__column > summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 5px 34px 5px 4px;
+    font-size: .83rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .market-footer__column > summary::after { right: 5px; }
+  .market-footer__column > summary:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+    border-radius: 6px;
+  }
+  .market-footer__column > div { gap: 0; padding: 0 4px 4px; }
+  .market-footer__column a { min-height: 44px; font-size: .83rem; }
+  .market-footer__bottom {
+    gap: 4px;
+    margin-top: 0;
+    padding: 9px 0 0;
+    border: 0;
+    font-size: .68rem;
+    line-height: 1.4;
+  }
+}
