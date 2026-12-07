@@ -20,7 +20,14 @@ export function getUserCountry(user) {
   return user?.direccion?.pais || user?.pais || "Mexico";
 }
 
+export function isOnRequest(product) {
+  return Number(product?.stock || 0) === 0 && normalizeText(product?.disponibilidad) === "por pedido";
+}
+
 export function getShippingVisibilityText(country, product = {}) {
+  if (isOnRequest(product)) {
+    return product.envioGratis ? "Envio Gratis" : "Envío por confirmar";
+  }
   if (isMexicoCountry(country)) {
     return "Envio Gratis";
   }

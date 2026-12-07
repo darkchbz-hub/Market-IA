@@ -1,3 +1,4 @@
+import { isOnRequest } from "../lib/shipping.js";
 import { useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 
@@ -70,7 +71,7 @@ export function MobileTiles({ products }) {
               <span>{product.nombre}</span>
               <strong>{mxn.format(product.precio)}</strong>
               {product.envioGratis && product.mostrarEnvioGratis && <small>Envío gratis</small>}
-              {Number(product.stock) === 0 && <small>Agotado</small>}
+              {Number(product.stock) === 0 && <small>{isOnRequest(product) ? "Por pedido" : "Agotado"}</small>}
             </div>
           </Link>
         </li>;

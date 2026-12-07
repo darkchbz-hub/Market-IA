@@ -4,7 +4,7 @@ import { RatingStars, clampRating } from "../components/RatingStars.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
 import { apiFetch } from "../lib/api.js";
-import { getShippingVisibilityText, getUserCountry } from "../lib/shipping.js";
+import { getShippingVisibilityText, getUserCountry, isOnRequest } from "../lib/shipping.js";
 
 const FALLBACK_IMAGE = "/assets/gray-c-shop-logo.png?v=20260514-2";
 
@@ -122,6 +122,7 @@ export function ProductPage() {
   const reviewCount = comments.length || Number(product?.ratingTotal || 0);
   const maxQuantity = Math.max(1, Math.min(Number(product?.stock || 1), 10));
   const canBuy = product && Number(product.stock || 0) > 0;
+  const onRequest = isOnRequest(product);
   const shippingText = getShippingVisibilityText(getUserCountry(user), product);
 
   const addProductToCart = async () => {
@@ -283,7 +284,7 @@ export function ProductPage() {
             {!supply && product.descuento > 0 && <span>{product.descuento}% off</span>}
           </div>
           <div className="purchase-panel__info">
-            <span>{!canBuy ? "Agotado" : supply ? "Por pedido" : Number(product.stock) === 1 ? "1 disponible" : `${product.stock} disponibles`}</span>
+            <span>{onRequest ? "Por pedido" : !canBuy ? "Agotado" : supply ? "Por pedido" : Number(product.stock) === 1 ? "1 disponible" : `${product.stock} disponibles`}</span>
             {shippingText && <span>{shippingText}</span>}
             {(supply?.plazo || product.fechaEstimada) && <span>{supply?.plazo || product.fechaEstimada}</span>}
           </div>
@@ -326,6 +327,12 @@ export function ProductPage() {
             </div>
           )}
 
+          {onRequest ? (
+            <div className="product-summary__actions">
+              <p className="muted-text">Confirma disponibilidad y plazo de entrega con soporte antes de comprar.</p>
+              <Link to="/chat" className="button button--primary">Consultar disponibilidad</Link>
+            </div>
+          ) : <>
           <label className="quantity-picker">
             Cantidad
             <select value={quantity} onChange={(event) => setQuantity(Number(event.target.value))} disabled={!canBuy}>
@@ -347,6 +354,7 @@ export function ProductPage() {
           </div>
           {message && <p className="inline-message" role="status">{message}</p>}
           <p className="product-buy-help muted-text">Pago seguro <span aria-hidden="true">·</span> <Link to="/chat">Soporte de compra</Link></p>
+          </>}
           </div>
         </article>
       </section>

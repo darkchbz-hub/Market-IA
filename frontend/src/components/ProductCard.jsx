@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { RatingStars } from "./RatingStars.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
-import { getShippingVisibilityText, getUserCountry } from "../lib/shipping.js";
+import { getShippingVisibilityText, getUserCountry, isOnRequest } from "../lib/shipping.js";
 
 const FALLBACK_IMAGE = "/assets/gray-c-shop-logo.png?v=20260514-2";
 
@@ -11,6 +11,7 @@ export function ProductCard({ product, onAddToCart, onBuyNow, busy }) {
   const location = useLocation();
   const hasOffer = Number(product.precioOriginal || 0) > Number(product.precio || 0);
   const rating = Number(product.ratingPromedio || 0);
+  const onRequest = isOnRequest(product);
   const shippingText = getShippingVisibilityText(getUserCountry(user), product);
   const requiresColor = (Array.isArray(product.variantes) ? product.variantes : []).some(
     (variant) => variant?.tipo === "color" && Array.isArray(variant.opciones) && variant.opciones.length
@@ -60,14 +61,16 @@ export function ProductCard({ product, onAddToCart, onBuyNow, busy }) {
 
         <div className="product-card__shipping">
           <span><strong>Envio:</strong> {shippingText}</span>
-          <small><strong>Fecha estimada:</strong> {product.fechaEstimada || "Entrega estimada variable"}</small>
+          <small><strong>Fecha estimada:</strong> {product.fechaEstimada || (onRequest ? "Por confirmar" : "Entrega estimada variable")}</small>
         </div>
       </div>
 
       <div className="product-card__footer">
-        <small>{hasSupply && product.stock > 0 ? "Por pedido" : (product.stock + " disponibles")} | {product.vendidos || 0} vendidos</small>
+        <small>{onRequest || (hasSupply && product.stock > 0) ? "Por pedido" : (product.stock + " disponibles")} | {product.vendidos || 0} vendidos</small>
         <div className="product-card__actions">
-          {requiresColor || hasSupply ? (
+          {onRequest ? (
+            <Link to={`/producto/${product.slug || product.id}`} className="button button--primary">Consultar disponibilidad</Link>
+          ) : requiresColor || hasSupply ? (
             <Link to={`/producto/${product.slug || product.id}`} className="button button--primary">
               {hasSupply ? "Ver opciones" : "Elegir color"}
             </Link>
