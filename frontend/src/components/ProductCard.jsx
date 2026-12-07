@@ -25,7 +25,7 @@ export function ProductCard({ product, onAddToCart, onBuyNow, busy }) {
   };
 
   return (
-    <article className="product-card">
+    <article className="product-card" data-has-reviews={Number(product.ratingTotal || 0) > 0}>
       <Link to={`/producto/${product.slug || product.id}`} className="product-card__image">
         {product.oferta && <span className="product-badge product-badge--sale">Oferta</span>}
         <img src={product.imagenes?.[0] || FALLBACK_IMAGE} alt={product.nombre} />

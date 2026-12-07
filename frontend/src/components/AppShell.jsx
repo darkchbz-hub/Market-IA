@@ -610,10 +610,10 @@ export function AppShell() {
         </main>
       </div>
 
-      <nav className="mobile-dock">
-        <button type="button" onClick={() => navigate("/")}><AppIcon name="home" /><span>Inicio</span></button>
-        <button type="button" onClick={() => navigate("/catalogo")}><AppIcon name="catalog" /><span>Catalogo</span></button>
-        <button type="button" onClick={() => setMobileMenuOpen(true)}><AppIcon name="sections" /><span>Menu</span></button>
+      <nav className="mobile-dock" aria-label="Navegación móvil">
+        <button type="button" aria-current={location.pathname === "/" ? "page" : undefined} onClick={() => navigate("/")}><AppIcon name="home" /><span>Inicio</span></button>
+        <button type="button" aria-current={location.pathname === "/catalogo" || location.pathname.startsWith("/producto/") ? "page" : undefined} onClick={() => navigate("/catalogo")}><AppIcon name="catalog" /><span>Catálogo</span></button>
+        <button type="button" aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(true)}><AppIcon name="sections" /><span>Menú</span></button>
         <button type="button" onClick={() => navigate(isAuthenticated ? (isAdmin ? "/admin" : "/perfil") : "/login", isAuthenticated ? undefined : { state: { from: location } })}>
           <AppIcon name={isAdmin ? "admin" : "profile"} />
           <span>{isAdmin ? "Admin" : isAuthenticated ? "Perfil" : "Entrar"}</span>
