@@ -237,13 +237,6 @@ export function ProductPage() {
           <div className="product-gallery__main">
             <img src={images[selectedImage] || FALLBACK_IMAGE} alt={product.nombre} />
           </div>
-          {hasGalaxyPhotoCredit && images.length > 0 && selectedImage === 0 && (
-            <small className="muted-text">
-              Foto de referencia: <a href="https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A40_und_Samsung_Galaxy_A15_20240529_HOF7494_RAW-Export_cens_(cropped).png" target="_blank" rel="noopener noreferrer">PantheraLeo1359531</a>
-              {" · "}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
-              {" · Recorte del autor"}
-            </small>
-          )}
           {images.length > 1 && (
             <div className="product-gallery__thumbs" aria-label="Imagenes del producto">
               {images.map((image, index) => (
@@ -373,6 +366,16 @@ export function ProductPage() {
       </section>
 
       <section className="product-detail-info product-detail-info--horizontal">
+        {hasGalaxyPhotoCredit && images.length > 0 && (
+          <details className="muted-text">
+            <summary>Créditos de imagen</summary>
+            <small className="muted-text">
+              Foto de referencia: <a href="https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A40_und_Samsung_Galaxy_A15_20240529_HOF7494_RAW-Export_cens_(cropped).png" target="_blank" rel="noopener noreferrer">PantheraLeo1359531</a>
+              {" · "}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+              {" · Recorte del autor"}
+            </small>
+          </details>
+        )}
         <article className="detail-card product-info-row">
           <div className="product-info-row__head">
             <p className="section-label">Descripcion</p>
