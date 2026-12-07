@@ -232,7 +232,7 @@ export function ProductPage() {
 
   return (
     <div className="page-stack">
-      <section className="product-detail-shell">
+      <section className="product-detail-shell product-detail-shell--focused">
         <article className="product-gallery">
           <div className="product-gallery__main">
             <img src={images[selectedImage] || FALLBACK_IMAGE} alt={product.nombre} />
@@ -260,7 +260,7 @@ export function ProductPage() {
           )}
         </article>
 
-        <article className="product-summary">
+        <article className="product-summary product-summary--focused">
           <div className="product-detail-meta">
             <span>{product.categoria || "Producto"}</span>
             {product.marca && <span>{product.marca}</span>}
@@ -272,12 +272,18 @@ export function ProductPage() {
               <span>Vendedor oficial: {product.vendedorOficial}</span>
             </div>
           )}
-          <div className="rating-row">
-            <RatingStars rating={reviewAverage} label={`Promedio ${reviewAverage.toFixed(1)} de 5 estrellas`} />
-            <strong>{reviewAverage.toFixed(1)} / 5</strong>
-            <span>{reviewCount} opiniones</span>
-            <span>{product.vendidos || 0} vendidos</span>
-          </div>
+          {(reviewCount > 0 || Number(product.vendidos) > 0) && (
+            <div className="rating-row">
+              {reviewCount > 0 && (
+                <>
+                  <RatingStars rating={reviewAverage} label={`Promedio ${reviewAverage.toFixed(1)} de 5 estrellas`} />
+                  <strong>{reviewAverage.toFixed(1)} / 5</strong>
+                  <span>{reviewCount} {reviewCount === 1 ? "opinión" : "opiniones"}</span>
+                </>
+              )}
+              {Number(product.vendidos) > 0 && <span>{product.vendidos} vendidos</span>}
+            </div>
+          )}
           <p className="muted-text">{product.descripcionCorta || product.descripcion || "Producto publicado en catalogo."}</p>
           {tags.length > 0 && (
             <div className="product-tag-list">
@@ -291,25 +297,16 @@ export function ProductPage() {
               )}
             </div>
           )}
-        </article>
-
-        <aside className="purchase-panel">
-          <p className="section-label">{canBuy ? (product.disponibilidad || "Disponible") : "Agotado"}</p>
+          <div className="product-buy-fields">
           <div className="product-detail-price">
             {!supply && product.precioOriginal > product.precio && <small>{formatMoney(product.precioOriginal)}</small>}
             <strong>{formatMoney(supply ? supply.totalCents / 100 : product.precio)}</strong>
             {!supply && product.descuento > 0 && <span>{product.descuento}% off</span>}
           </div>
           <div className="purchase-panel__info">
-            <span>{supply && canBuy ? "Por pedido" : (product.stock + " disponibles")}</span>
-            <span>{shippingText}</span>
-            <span>{supply?.plazo || product.fechaEstimada || "Entrega estimada variable"}</span>
-          </div>
-          <div className="trust-badge-grid trust-badge-grid--compact">
-            {!supply && <span>Entrega rapida</span>}
-            <span>Soporte por WhatsApp</span>
-            <span>Pago seguro</span>
-            <span>Garantia segun producto</span>
+            <span>{!canBuy ? "Agotado" : supply ? "Por pedido" : Number(product.stock) === 1 ? "1 disponible" : `${product.stock} disponibles`}</span>
+            {shippingText && <span>{shippingText}</span>}
+            {(supply?.plazo || product.fechaEstimada) && <span>{supply?.plazo || product.fechaEstimada}</span>}
           </div>
 
           {supply && (
@@ -369,8 +366,10 @@ export function ProductPage() {
               Comprar ahora
             </button>
           </div>
-          {message && <p className="inline-message">{message}</p>}
-        </aside>
+          {message && <p className="inline-message" role="status">{message}</p>}
+          <p className="product-buy-help muted-text">Pago seguro <span aria-hidden="true">·</span> <Link to="/chat">Soporte de compra</Link></p>
+          </div>
+        </article>
       </section>
 
       <section className="product-detail-info product-detail-info--horizontal">
@@ -390,11 +389,25 @@ export function ProductPage() {
           </div>
           <div className="product-info-row__body">
             {features.length ? (
-              <ul className="feature-list feature-list--inline feature-list--dash">
-                {features.map((feature) => (
-                  <li key={feature}>{feature}</li>
-                ))}
-              </ul>
+              <table className="product-spec-table" aria-label="Especificaciones del producto">
+                <tbody>
+                  {features.map((feature, index) => {
+                    const detail = String(feature);
+                    const colon = detail.indexOf(":");
+                    const split = colon > 0 && colon <= 36 && !detail.includes("://");
+                    return (
+                      <tr key={`${index}-${detail}`}>
+                        {split ? (
+                          <>
+                            <th scope="row">{detail.slice(0, colon).trim()}</th>
+                            <td>{detail.slice(colon + 1).trim()}</td>
+                          </>
+                        ) : <td colSpan={2}>{detail}</td>}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             ) : (
               <p className="muted-text">Este producto aun no tiene caracteristicas extra.</p>
             )}
