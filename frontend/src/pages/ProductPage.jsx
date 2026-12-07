@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { RatingStars, clampRating } from "../components/RatingStars.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
@@ -21,6 +21,63 @@ function safeList(value) {
 
 function getColorVariant(product) {
   return (Array.isArray(product?.variantes) ? product.variantes : []).find((variant) => variant?.tipo === "color") || null;
+}
+
+const SPEC_PREVIEW_LIMIT = 5;
+
+function ProductSpecifications({ features }) {
+  const dialog = useRef(null);
+  const table = (items) => (
+    <table className="product-spec-table" aria-label="Especificaciones del producto">
+      <tbody>
+        {items.map((feature, index) => {
+          const detail = String(feature);
+          const colon = detail.indexOf(":");
+          const split = colon > 0 && colon <= 36 && !detail.includes("://");
+          return (
+            <tr key={`${index}-${detail}`}>
+              {split ? (
+                <>
+                  <th scope="row">{detail.slice(0, colon).trim()}</th>
+                  <td>{detail.slice(colon + 1).trim()}</td>
+                </>
+              ) : <td colSpan={2}>{detail}</td>}
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
+
+  return (
+    <>
+      {table(features.slice(0, SPEC_PREVIEW_LIMIT))}
+      {features.length > SPEC_PREVIEW_LIMIT && (
+        <>
+          <button type="button" className="button button--ghost product-spec-more"
+            aria-haspopup="dialog" aria-controls="product-spec-dialog"
+            onClick={() => dialog.current?.showModal()}>Ver más</button>
+          <dialog ref={dialog} id="product-spec-dialog" className="product-spec-dialog"
+            aria-labelledby="product-spec-dialog-title"
+            onClick={(event) => {
+              if (event.target === event.currentTarget) {
+                const rect = event.currentTarget.getBoundingClientRect();
+                if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
+                  event.currentTarget.close();
+                }
+              }
+            }}>
+            <div className="product-spec-dialog__header">
+              <h2 id="product-spec-dialog-title">Características completas</h2>
+              <button type="button" autoFocus className="button button--ghost"
+                onClick={() => dialog.current?.close()}>Cerrar</button>
+            </div>
+            {table(features)}
+          </dialog>
+        </>
+      )}
+    </>
+  );
 }
 
 export function ProductPage() {
@@ -369,25 +426,7 @@ export function ProductPage() {
           </div>
           <div className="product-info-row__body">
             {features.length ? (
-              <table className="product-spec-table" aria-label="Especificaciones del producto">
-                <tbody>
-                  {features.map((feature, index) => {
-                    const detail = String(feature);
-                    const colon = detail.indexOf(":");
-                    const split = colon > 0 && colon <= 36 && !detail.includes("://");
-                    return (
-                      <tr key={`${index}-${detail}`}>
-                        {split ? (
-                          <>
-                            <th scope="row">{detail.slice(0, colon).trim()}</th>
-                            <td>{detail.slice(colon + 1).trim()}</td>
-                          </>
-                        ) : <td colSpan={2}>{detail}</td>}
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+              <ProductSpecifications key={product.id} features={features} />
             ) : (
               <p className="muted-text">Este producto aun no tiene caracteristicas extra.</p>
             )}
