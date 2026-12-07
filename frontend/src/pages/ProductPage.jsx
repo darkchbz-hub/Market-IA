@@ -88,7 +88,20 @@ export function ProductPage() {
 
   const tags = useMemo(() => safeList(product?.tags), [product]);
   const visibleTags = showAllTags ? tags : tags.slice(0, 3);
-  const features = useMemo(() => safeList(product?.caracteristicas), [product]);
+  const featureEntries = useMemo(() => safeList(product?.caracteristicas), [product]);
+  const hasGalaxyPhotoCredit = product?.slug === "smartphone-samsung-galaxy-a15-128gb"
+    && featureEntries.some((entry) => typeof entry === "string" && entry.includes("PantheraLeo1359531"));
+  const productFeatures = hasGalaxyPhotoCredit
+    ? featureEntries.filter((entry) => typeof entry !== "string" || !/PantheraLeo1359531|Wikimedia Commons.*CC BY 4\.0/.test(entry))
+    : featureEntries;
+  const features = hasGalaxyPhotoCredit && !productFeatures.length ? [
+    "Pantalla Super AMOLED de 6.5 pulgadas, FHD+ (2340 × 1080), hasta 90 Hz",
+    "Almacenamiento de 128 GB, ampliable con microSD de hasta 1 TB",
+    "Cámaras traseras: 50 MP principal, 5 MP ultra gran angular y 2 MP macro",
+    "Cámara frontal de 13 MP",
+    "Batería de 5000 mAh (capacidad típica)",
+    "Carga de hasta 25 W por USB-C",
+  ] : productFeatures;
   const colorOptions = useMemo(() => safeList(getColorVariant(product)?.opciones), [product]);
   const requiresColor = colorOptions.length > 0;
   const supplyOptions = safeList(product?.variantes?.find(v => v?.tipo === "abasto")?.opciones);
@@ -224,6 +237,13 @@ export function ProductPage() {
           <div className="product-gallery__main">
             <img src={images[selectedImage] || FALLBACK_IMAGE} alt={product.nombre} />
           </div>
+          {hasGalaxyPhotoCredit && images.length > 0 && selectedImage === 0 && (
+            <small className="muted-text">
+              Foto de referencia: <a href="https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A40_und_Samsung_Galaxy_A15_20240529_HOF7494_RAW-Export_cens_(cropped).png" target="_blank" rel="noopener noreferrer">PantheraLeo1359531</a>
+              {" · "}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+              {" · Recorte del autor"}
+            </small>
+          )}
           {images.length > 1 && (
             <div className="product-gallery__thumbs" aria-label="Imagenes del producto">
               {images.map((image, index) => (
