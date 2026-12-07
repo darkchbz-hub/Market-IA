@@ -196,6 +196,9 @@ export function ProductPage() {
     );
   }
 
+  const detailCategory = product.categoria || "Producto";
+  const showDetailCategory = !/^tecnolog[i\u00ed]a$/i.test(detailCategory.trim());
+
   return (
     <div className="page-stack">
       <section className="product-detail-shell product-detail-shell--focused">
@@ -220,10 +223,12 @@ export function ProductPage() {
         </article>
 
         <article className="product-summary product-summary--focused">
-          <div className="product-detail-meta">
-            <span>{product.categoria || "Producto"}</span>
-            {product.marca && <span>{product.marca}</span>}
-          </div>
+          {(showDetailCategory || product.marca) && (
+            <div className="product-detail-meta">
+              {showDetailCategory && <span>{detailCategory}</span>}
+              {product.marca && <span>{product.marca}</span>}
+            </div>
+          )}
           <h1>{product.nombre}</h1>
           {product.mostrarSelloOficial && product.vendedorOficial && (
             <div className="official-seller-badge" aria-label={`Vendedor oficial ${product.vendedorOficial}`}>
