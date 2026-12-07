@@ -36,6 +36,7 @@ import {
   getPasswordResetCode,
   findUserOrderItemByFolio,
   getProductById,
+  productPurchaseLimit,
   getRegistrationCode,
   getSiteContent,
   getUserByEmail,
@@ -1654,7 +1655,7 @@ export async function onRequest(context) {
         throw httpError(404, "El producto ya no existe.");
       }
 
-      if (cantidad < 1 || cantidad > product.stock) {
+      if (!Number.isSafeInteger(cantidad) || cantidad < 1 || cantidad > productPurchaseLimit(product)) {
         throw httpError(400, "La cantidad solicitada no esta disponible.");
       }
 
@@ -1679,7 +1680,7 @@ export async function onRequest(context) {
         throw httpError(404, "El producto ya no existe.");
       }
 
-      if (cantidad > product.stock) {
+      if (!Number.isSafeInteger(cantidad) || cantidad < 0 || cantidad > productPurchaseLimit(product)) {
         throw httpError(400, "La cantidad solicitada supera el stock disponible.");
       }
 

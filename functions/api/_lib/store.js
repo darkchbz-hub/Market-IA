@@ -1948,13 +1948,25 @@ function normalizeCartVariant(product, variante = {}) {
   };
 }
 
+function isOnRequestProduct(product) {
+  return Number(product?.stock) === 0 && String(product?.disponibilidad || "").trim().toLowerCase() === "por pedido";
+}
+
+export function productPurchaseLimit(product) {
+  return isOnRequestProduct(product) ? 1 : Number(product?.stock || 0);
+}
+
 export async function setCartItem(db, userId, productId, cantidad, options = {}) {
   const nextQuantity = Number(cantidad || 0);
-  const increment = Boolean(options.increment);
   const product = options.product || (await getProductById(db, productId));
+  const increment = Boolean(options.increment) && !isOnRequestProduct(product);
   if (nextQuantity <= 0) {
     await db.prepare("DELETE FROM cart_items WHERE user_id = ? AND product_id = ?").bind(userId, productId).run();
     return;
+  }
+
+  if (!Number.isSafeInteger(nextQuantity) || nextQuantity > productPurchaseLimit(product)) {
+    throw new Error("La cantidad solicitada no esta disponible.");
   }
 
   const variant = normalizeCartVariant(product, options.variante || {});
@@ -1999,6 +2011,7 @@ export async function getCartState(db, userId) {
         p.precio_descuento,
         p.variantes AS variantesProducto,
         p.stock,
+        p.disponibilidad,
         p.imagenes
       FROM cart_items c
       INNER JOIN products p ON p.id = c.product_id
@@ -2032,6 +2045,7 @@ export async function getCartState(db, userId) {
       precioOriginal: !offer && precio !== precioNormal ? precioNormal : 0,
       subtotal: Math.round(precio * 100) * cantidad / 100,
       stock: Number(row.stock),
+      porPedido: isOnRequestProduct(row),
       imagenes: parseJson(row.imagenes, [])
     };
   });
@@ -2051,8 +2065,9 @@ export async function buildCheckoutSummary(db, userId) {
       nombre: item.nombre,
       cantidad: item.cantidad,
       precio: item.precio,
-      variante: item.variante || {},
-      subtotal: item.subtotal
+      variante: { ...(item.variante || {}), ...(item.porPedido ? { porPedido: true } : {}) },
+      subtotal: item.subtotal,
+      purchaseLimit: item.porPedido ? 1 : item.stock
     })),
     taxImportacion: cart.items.reduce((sum,item) => sum + item.importTaxUnitCents * item.cantidad, 0) / 100,
     total: cart.total
@@ -2120,6 +2135,10 @@ export async function createOrderFromCart(db, userId, { direccion, proveedorPago
 
   if (!summary.items.length) {
     throw new Error("Tu carrito esta vacio.");
+  }
+
+  if (summary.items.some(item => !Number.isSafeInteger(item.cantidad) || item.cantidad < 1 || item.cantidad > item.purchaseLimit)) {
+    throw new Error("Revisa las cantidades de tu carrito: cambió la disponibilidad de un producto.");
   }
 
   const couponResult = couponCode ? await validateCoupon(db, couponCode, summary.total) : null;
@@ -2316,9 +2335,10 @@ export async function clearCart(db, userId) {
 }
 
 export async function decrementStockForOrder(db, orderId) {
-  const items = await db.prepare("SELECT product_id, cantidad FROM order_items WHERE order_id = ?").bind(orderId).all();
+  const items = await db.prepare("SELECT product_id, cantidad, variante FROM order_items WHERE order_id = ?").bind(orderId).all();
 
   for (const item of items.results || []) {
+    if (parseJson(item.variante, {})?.porPedido === true) continue;
     await db
       .prepare(
         `

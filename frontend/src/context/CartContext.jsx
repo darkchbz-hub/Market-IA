@@ -36,7 +36,7 @@ export function CartProvider({ children }) {
     }
   }, [isAuthenticated, token]);
 
-  const addToCart = async (productId, cantidad = 1, variante = {}) => {
+  const addToCart = async (productId, cantidad = 1, variante = {}, onRequest = false) => {
     if (!token) {
       throw new Error("Inicia sesion para usar el carrito.");
     }
@@ -47,7 +47,7 @@ export function CartProvider({ children }) {
       token,
       body: {
         productId,
-        cantidad: variante?.abasto ? cantidad : (currentItem?.cantidad || 0) + cantidad,
+        cantidad: onRequest || variante?.abasto ? cantidad : (currentItem?.cantidad || 0) + cantidad,
         variante
       }
     });

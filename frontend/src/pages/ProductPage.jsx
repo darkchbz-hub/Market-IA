@@ -36,7 +36,6 @@ export function ProductPage() {
   const [quantity, setQuantity] = useState(1);
   const [selectedColor, setSelectedColor] = useState(null);
   const [supplyId, setSupplyId] = useState(null);
-  const [showAllTags, setShowAllTags] = useState(false);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -60,7 +59,6 @@ export function ProductPage() {
         setQuantity(1);
         setSelectedColor(null);
         setSupplyId(null);
-        setShowAllTags(false);
       })
       .catch((requestError) => {
         if (!active) return;
@@ -85,8 +83,6 @@ export function ProductPage() {
     return productImages.length ? productImages : [FALLBACK_IMAGE];
   }, [product]);
 
-  const tags = useMemo(() => safeList(product?.tags), [product]);
-  const visibleTags = showAllTags ? tags : tags.slice(0, 3);
   const featureEntries = useMemo(() => safeList(product?.caracteristicas), [product]);
   const hasGalaxyPhotoCredit = product?.slug === "smartphone-samsung-galaxy-a15-128gb"
     && featureEntries.some((entry) => typeof entry === "string" && entry.includes("PantheraLeo1359531"));
@@ -121,8 +117,8 @@ export function ProductPage() {
   }, [comments, product]);
   const reviewCount = comments.length || Number(product?.ratingTotal || 0);
   const maxQuantity = Math.max(1, Math.min(Number(product?.stock || 1), 10));
-  const canBuy = product && Number(product.stock || 0) > 0;
   const onRequest = isOnRequest(product);
+  const canBuy = product && (onRequest || Number(product.stock || 0) > 0);
   const shippingText = getShippingVisibilityText(getUserCountry(user), product);
 
   const addProductToCart = async () => {
@@ -162,7 +158,7 @@ export function ProductPage() {
     setBusy(true);
     setMessage("");
     try {
-      await addToCart(product.id, quantity, variant);
+      await addToCart(product.id, quantity, variant, onRequest);
       navigate("/checkout");
     } catch (cartError) {
       setMessage(cartError.message || "No se pudo iniciar la compra.");
@@ -255,18 +251,6 @@ export function ProductPage() {
             </div>
           )}
           <p className="muted-text">{product.descripcionCorta || product.descripcion || "Producto publicado en catalogo."}</p>
-          {tags.length > 0 && (
-            <div className="product-tag-list">
-              {visibleTags.map((tag) => (
-                <span key={tag}>{tag}</span>
-              ))}
-              {tags.length > 3 && (
-                <button type="button" className="product-tag-toggle" onClick={() => setShowAllTags((current) => !current)}>
-                  {showAllTags ? "Ver menos" : "Ver mas..."}
-                </button>
-              )}
-            </div>
-          )}
           <div className="product-buy-fields">
           {hasModelSelector && (
             <label className="quantity-picker">{family.atributo === "pulgadas" ? "Tamaño" : "Modelo"}
@@ -329,8 +313,7 @@ export function ProductPage() {
 
           {onRequest ? (
             <div className="product-summary__actions">
-              <p className="muted-text">Confirma disponibilidad y plazo de entrega con soporte antes de comprar.</p>
-              <Link to="/chat" className="button button--primary">Consultar disponibilidad</Link>
+              <button type="button" className="button button--primary" disabled={busy} onClick={buyProductNow}>Comprar ahora</button>
             </div>
           ) : <>
           <label className="quantity-picker">
@@ -352,9 +335,9 @@ export function ProductPage() {
               Comprar ahora
             </button>
           </div>
-          {message && <p className="inline-message" role="status">{message}</p>}
           <p className="product-buy-help muted-text">Pago seguro <span aria-hidden="true">·</span> <Link to="/chat">Soporte de compra</Link></p>
           </>}
+          {message && <p className="inline-message" role="status">{message}</p>}
           </div>
         </article>
       </section>

@@ -46,7 +46,7 @@ export function CartPage() {
                         -
                       </button>
                       <span>{item.cantidad}</span>
-                      <button type="button" onClick={() => updateQuantity(item.productoId, item.cantidad + 1)}>
+                      <button type="button" disabled={item.porPedido} onClick={() => updateQuantity(item.productoId, item.cantidad + 1)}>
                         +
                       </button>
                     </div>

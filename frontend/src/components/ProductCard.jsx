@@ -69,17 +69,17 @@ export function ProductCard({ product, onAddToCart, onBuyNow, busy }) {
         <small>{onRequest || (hasSupply && product.stock > 0) ? "Por pedido" : (product.stock + " disponibles")} | {product.vendidos || 0} vendidos</small>
         <div className="product-card__actions">
           {onRequest ? (
-            <Link to={`/producto/${product.slug || product.id}`} className="button button--primary">Consultar disponibilidad</Link>
+            <Link to={`/producto/${product.slug || product.id}`} className="button button--primary">Comprar ahora</Link>
           ) : requiresColor || hasSupply ? (
             <Link to={`/producto/${product.slug || product.id}`} className="button button--primary">
               {hasSupply ? "Ver opciones" : "Elegir color"}
             </Link>
           ) : (
             <>
-              <button type="button" className="button button--ghost" onClick={() => requireLogin(onBuyNow)}>
+              <button type="button" className="button button--ghost" disabled={busy || Number(product.stock) <= 0} onClick={() => requireLogin(onBuyNow)}>
                 Comprar ahora
               </button>
-              <button type="button" className="button button--primary" disabled={busy} onClick={() => requireLogin(onAddToCart)}>
+              <button type="button" className="button button--primary" disabled={busy || Number(product.stock) <= 0} onClick={() => requireLogin(onAddToCart)}>
                 {busy ? "Agregando..." : "Agregar al carrito"}
               </button>
             </>
